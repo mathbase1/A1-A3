@@ -1,0 +1,3708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GCSE Maths (Foundation) — Algebra Topic Preview (A1–A3)</title>
+<style>
+  :root{
+    --ink:#0f172a; --muted:#6b7280; --accent:#2563eb; --bg:#ffffff; --border:#e5e7eb;
+    --green:#16a34a; --orange:#f59e0b; --red:#dc2626;
+  }
+  html,body{
+    margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font:19px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  }
+  header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--border)}
+  main{max-width:1040px;margin:1.2rem auto 4rem;padding:0 1rem}
+  .bar{
+    display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;
+    padding:.75rem .9rem
+  }
+  .bar .group{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+  .bar label{font-weight:900;color:#111827;font-size:1rem}
+  select, input[type="text"], input[type="number"]{
+    padding:.55rem .65rem;border:1px solid var(--border);border-radius:.6rem;min-width:160px;
+    background:#fff;color:var(--ink);font-size:1rem
+  }
+  input[type="text"], input[type="number"]{min-width:160px}
+  .primary{
+    background:var(--accent);color:#fff;border:1px solid var(--accent);
+    border-radius:.65rem;padding:.6rem 1.05rem;cursor:pointer;font-weight:900;font-size:1rem
+  }
+  .ghost{
+    background:#fff;color:var(--ink);border:1px solid var(--border);
+    border-radius:.65rem;padding:.6rem 1.05rem;cursor:pointer;font-weight:900;font-size:1rem
+  }
+  .muted{color:var(--muted);font-size:1rem}
+  .spacer{flex:1}
+  .actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+  .partprefix{font-weight:900;margin-right:.45rem}
+.partlabel{
+    width:2.1rem;min-width:2.1rem;font-weight:900;color:#111827;padding-top:.08rem
+  }
+  .qpanel{
+    border:1px solid var(--border);border-radius:1rem;overflow:hidden;margin-top:1rem;
+    box-shadow:0 1px 0 rgba(0,0,0,.03)
+  }
+  .qhead{
+    padding:1rem 1.05rem;border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg,#fbfdff,#f8fafc);
+    display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap
+  }
+  .qhead h3{margin:.1rem 0;font-size:1.2rem}
+  .qbody{padding:1.1rem 1.05rem}
+  .badge{display:inline-block;margin-left:.55rem;padding:.08rem .5rem;border:1px solid var(--border);
+    border-radius:8px;background:#eef2ff;font-size:.95rem}
+  .nc-tag{font-weight:900;text-transform:uppercase;letter-spacing:.02em;font-size:.95rem}
+  .nc{color:#15803d}
+  .calc{color:#1d4ed8}
+  .item{padding:.8rem .1rem;border-bottom:1px dashed rgba(229,231,235,.9)}
+  .item:last-child{border-bottom:none}
+  .line{display:flex;align-items:flex-start;gap:.75rem;flex-wrap:wrap}
+  .qtext{flex:1;min-width:300px}
+  .endmark{margin-left:.4rem;font-weight:900;color:#334155}
+  .feedback{margin-top:1rem;border:1px solid var(--border);border-radius:.75rem;padding:.85rem 1rem;background:#f8fafc}
+  .feedback.good{background:#ecfdf5;border-color:rgba(22,163,74,.22);color:#065f46}
+  .feedback.bad{background:#fef2f2;border-color:rgba(220,38,38,.22);color:#7f1d1d}
+  .ok{outline:2px solid rgba(22,163,74,.35); border-color:rgba(22,163,74,.55)!important}
+  .bad{outline:2px solid rgba(220,38,38,.28); border-color:rgba(220,38,38,.55)!important}
+  .twobox, .threebox, .ineqbox, .multibox{
+    display:inline-flex;gap:.5rem;align-items:center;flex-wrap:wrap
+  }
+  .twobox input, .threebox input, .multibox input{min-width:108px}
+  .threebox input{min-width:92px}
+  .exprinput{min-width:220px}
+  .choicewrap select{min-width:220px}
+  .graphbox{
+    margin:.75rem 0 .2rem 0;
+    border:1px solid var(--border);
+    border-radius:1rem;
+    background:linear-gradient(180deg,#ffffff,#f8fafc);
+    padding:.5rem;
+    display:inline-block;
+  }
+  .graphbox svg{display:block;max-width:100%;height:auto}
+  .formula{display:inline-flex;align-items:center;vertical-align:middle}
+  .formula math,
+  .math-inline math,
+  .mathline math,
+  .feedback math,
+  .choicecard math,
+  .inputlabel math{
+    font-size:1.08em;
+  }
+  .mathline{
+    display:block;
+    margin:.35rem 0 .25rem 0;
+  }
+  .mathline math{display:block}
+  .stemsection .mathline{
+    margin:.45rem 0 .35rem 0;
+  }
+  .stemsection .mathline + .mathline{
+    margin-top:.95rem;
+  }
+  .textline{
+    display:block;
+    margin:.12rem 0;
+  }
+  .textline .endmark{margin-left:.35rem}
+  .choicegroup{
+    display:grid;
+    gap:.55rem;
+    min-width:260px;
+  }
+  .choicecard{
+    display:flex;
+    gap:.6rem;
+    align-items:flex-start;
+    padding:.55rem .7rem;
+    border:1px solid var(--border);
+    border-radius:.8rem;
+    background:#fff;
+    cursor:pointer;
+  }
+  .choicecard input[type="radio"]{
+    margin-top:.18rem;
+    min-width:auto;
+  }
+  .choicelabel{
+    display:block;
+    flex:1;
+  }
+  .inputlabel{
+    display:inline-flex;
+    align-items:center;
+    font-weight:900;
+  }
+  .smallmuted{color:var(--muted);font-size:.95rem}
+  .stemsection{
+    border:1px solid var(--border);
+    border-radius:1rem;
+    background:linear-gradient(180deg,#ffffff,#f8fafc);
+    padding:1rem 1.05rem;
+    margin-bottom:.95rem;
+  }
+  .scenario-title{
+    font-weight:900;
+    font-size:1.08rem;
+    color:#111827;
+    margin:0 0 .3rem 0;
+  }
+  .partsection{
+    border:1px solid var(--border);
+    border-radius:.95rem;
+    background:#fff;
+    padding:.9rem 1rem;
+    margin-top:.85rem;
+  }
+  .partsection:first-of-type{margin-top:0}
+  .parttitle{
+    font-weight:900;
+    color:#111827;
+    margin:0 0 .45rem 0;
+  }
+  .answercell{
+    display:flex;
+    align-items:flex-start;
+    justify-content:flex-end;
+    min-width:160px;
+  }
+  @media (max-width:700px){
+    .answercell{
+      width:100%;
+      justify-content:flex-start;
+    }
+  }
+  @media (max-width:560px){
+    .qtext{min-width:220px}
+    .choicegroup,.exprinput{min-width:180px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="group">
+      <label for="topicSel">Topic</label>
+      <select id="topicSel"></select>
+    </div>
+    <div class="group">
+      <label for="marksSel">Marks</label>
+      <select id="marksSel">
+        <option value="1">1 mark</option>
+        <option value="2">2 marks</option>
+        <option value="3">3 marks</option>
+        <option value="4">4 marks</option>
+        <option value="5">5 marks</option>
+      </select>
+    </div>
+    <div class="group">
+      <label for="calcSel">Paper</label>
+      <select id="calcSel">
+        <option value="noncalc">Non-calculator</option>
+        <option value="calc">Calculator</option>
+      </select>
+    </div>
+    <div class="spacer"></div>
+    <div class="actions">
+      <button class="primary" id="regenBtn" type="button">Regenerate numbers</button>
+<button class="ghost" id="checkBtn" type="button">Check</button>
+      <button class="ghost" id="revealBtn" type="button">Reveal answers</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="preview"></section>
+  <div class="feedback" id="fb" style="display:none"></div>
+</main>
+<script>
+/* SPLITMERGE:TOPICS-START */
+const TOPICS = [
+  {
+    "code": "A1",
+    "name": "Algebra notation"
+  },
+  {
+    "code": "A2",
+    "name": "Algebra vocabulary"
+  },
+  {
+    "code": "A3",
+    "name": "Substitute values"
+  }
+];
+/* SPLITMERGE:TOPICS-END */
+
+function hashToUint32(str){
+  let h = 2166136261 >>> 0;
+  for(let i=0;i<str.length;i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function cryptoSeed(){
+  if(window.crypto && crypto.getRandomValues){
+    const a = new Uint32Array(1);
+    crypto.getRandomValues(a);
+    return a[0] >>> 0;
+  }
+  return (Math.random()*2**32)>>>0;
+}
+function mulberry32(seed){
+  let t = seed >>> 0;
+  return function(){
+    t += 0x6D2B79F5;
+    let x = t;
+    x = Math.imul(x ^ (x >>> 15), x | 1);
+    x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function makeRng(seedLike){
+  const seed = (seedLike===undefined || seedLike===null || seedLike==="")
+    ? cryptoSeed()
+    : (typeof seedLike==="number" ? (seedLike>>>0) : hashToUint32(String(seedLike)));
+  const r = mulberry32(seed);
+  return {
+    seed,
+    float: ()=>r(),
+    int: (min,max)=>Math.floor(r()*(Math.floor(max)-Math.ceil(min)+1))+Math.ceil(min),
+    choice: (arr)=>arr[Math.floor(r()*arr.length)],
+    shuffle: (arr)=>{
+      const a = arr.slice();
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(r()*(i+1));
+        [a[i],a[j]]=[a[j],a[i]];
+      }
+      return a;
+    }
+  };
+}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function lcm(a,b){return Math.abs(a*b)/gcd(a,b)}
+function roundTo(x, dp){const f=10**dp; return Math.round((+x + Number.EPSILON)*f)/f}
+function fmt(x, maxDp=6){
+  const n = Number(x);
+  if(!Number.isFinite(n)) return String(x);
+  return n.toFixed(maxDp).replace(/\.0+$/,'').replace(/(\.\d*?)0+$/,'$1');
+}
+function asNum(v){
+  const s = String(v ?? "").trim().replace(/,/g,"");
+  if(!s) return NaN;
+  const x = Number(s);
+  return Number.isFinite(x) ? x : NaN;
+}
+function close(a,b,tol=1e-8){ return Math.abs(a-b) <= tol; }
+function simpFrac(n,d){
+  if(d===0) return {n:NaN,d:NaN};
+  if(d<0){n=-n; d=-d;}
+  const g = gcd(n,d);
+  return {n:n/g, d:d/g};
+}
+function fracEq(a,b){
+  const x=simpFrac(a.n,a.d), y=simpFrac(b.n,b.d);
+  return x.n===y.n && x.d===y.d;
+}
+function escapeHtml(s){
+  return String(s ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;");
+}
+function escapeAttr(s){
+  return String(s ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/"/g,"&quot;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;");
+}
+const MNS = "http://www.w3.org/1998/Math/MathML";
+function normaliseDisplayMath(raw){
+  return String(raw ?? "")
+    .trim()
+    .replace(/[−–—]/g,"-")
+    .replace(/·/g,"*")
+    .replace(/×/g,"*")
+    .replace(/≤/g,"<=")
+    .replace(/≥/g,">=")
+    .replace(/≠/g,"!=")
+    .replace(/\.\.\./g,"…");
+}
+function looksMathy(raw){
+  const s = String(raw ?? "").trim();
+  if(!s) return false;
+  if(/^£/.test(s)) return false;
+  if(/^[xyabcnmpqrtuvlwhkAVPmc]+$/i.test(s) && s.length<=3) return true;
+  if(/^(<=|>=|!=|<|>|=|≤|≥|≠)$/.test(s)) return true;
+  if(/[=<>+\-*/^(),…]/.test(normaliseDisplayMath(s))) return true;
+  if(/\d/.test(s) && /[a-z]/i.test(s) && !/^\d+(st|nd|rd|th)$/i.test(s)) return true;
+  if(/^\(?\s*-?\d+(?:\.\d+)?\s*(,\s*-?\d+(?:\.\d+)?\s*)+\)?$/.test(s)) return true;
+  if(/^\s*-?\d+(?:\.\d+)?\s*,/.test(s)) return true;
+  if(/…/.test(normaliseDisplayMath(s))) return true;
+  return false;
+}
+function opToML(op){
+  const map = {"<":"&lt;", ">":"&gt;", "<=":"≤", ">=":"≥", "=":"=", "!=":"≠", "+":"+", "-":"−", "*":"·", "/":"/", ",":",", "…":"…"};
+  return `<mo>${map[op] ?? escapeHtml(op)}</mo>`;
+}
+function tokeniseDisplayMath(raw){
+  const s = normaliseDisplayMath(raw);
+  const out = [];
+  let i = 0;
+  while(i < s.length){
+    const two = s.slice(i, i+2);
+    if(["<=",">=","!="].includes(two)){
+      out.push({type:"op", value:two});
+      i += 2;
+      continue;
+    }
+    const ch = s[i];
+    if(/\s/.test(ch)){ i += 1; continue; }
+    if(/[0-9.]/.test(ch)){
+      let j = i + 1;
+      while(j < s.length && /[0-9.]/.test(s[j])) j += 1;
+      out.push({type:"num", value:s.slice(i, j)});
+      i = j;
+      continue;
+    }
+    if(/[A-Za-z]/.test(ch)){
+      out.push({type:"id", value:ch});
+      i += 1;
+      continue;
+    }
+    if(ch === "…"){
+      out.push({type:"ellipsis", value:ch});
+      i += 1;
+      continue;
+    }
+    if(ch === "(" || ch === ")"){
+      out.push({type:"paren", value:ch});
+      i += 1;
+      continue;
+    }
+    if("+-*/^=<>,".includes(ch)){
+      out.push({type:"op", value:ch});
+      i += 1;
+      continue;
+    }
+    out.push({type:"text", value:ch});
+    i += 1;
+  }
+  return out;
+}
+function tokenNode(tok){
+  if(!tok) return {kind:"text", value:""};
+  if(tok.type === "num") return {kind:"num", value:tok.value};
+  if(tok.type === "id") return {kind:"id", value:tok.value};
+  if(tok.type === "ellipsis") return {kind:"ellipsis", value:"…"};
+  if(tok.type === "op") return {kind:"op", value:tok.value};
+  return {kind:"text", value:tok.value};
+}
+function parseMathAtom(tokens, state, allowUnary=true){
+  if(state.i >= tokens.length) return {kind:"text", value:""};
+  const tok = tokens[state.i];
+  if(allowUnary && tok.type === "op" && tok.value === "-"){
+    state.i += 1;
+    return {kind:"unary", op:"-", atom:parseMathAtom(tokens, state, true)};
+  }
+  if(tok.type === "paren" && tok.value === "("){
+    state.i += 1;
+    const inner = parseMathGroup(tokens, state, ")");
+    if(state.i < tokens.length && tokens[state.i].type === "paren" && tokens[state.i].value === ")") state.i += 1;
+    let node = {kind:"paren", inner};
+    if(state.i < tokens.length && tokens[state.i].type === "op" && tokens[state.i].value === "^"){
+      state.i += 1;
+      node = {kind:"sup", base:node, exp:parseMathAtom(tokens, state, true)};
+    }
+    return node;
+  }
+  state.i += 1;
+  let node = tokenNode(tok);
+  if(state.i < tokens.length && tokens[state.i].type === "op" && tokens[state.i].value === "^"){
+    state.i += 1;
+    node = {kind:"sup", base:node, exp:parseMathAtom(tokens, state, true)};
+  }
+  return node;
+}
+function lastIsOperatorNode(nodes){
+  if(!nodes.length) return true;
+  const n = nodes[nodes.length - 1];
+  return n.kind === "op";
+}
+function parseMathGroup(tokens, state, stopChar=null){
+  const out = [];
+  while(state.i < tokens.length){
+    const tok = tokens[state.i];
+    if(stopChar && tok.type === "paren" && tok.value === stopChar) break;
+    if(tok.type === "paren" && tok.value === "("){
+      out.push(parseMathAtom(tokens, state, true));
+      continue;
+    }
+    if(tok.type === "op" && tok.value === "^"){
+      state.i += 1;
+      const base = out.pop() || {kind:"text", value:""};
+      out.push({kind:"sup", base, exp:parseMathAtom(tokens, state, true)});
+      continue;
+    }
+    if(tok.type === "op" && tok.value === "-" && lastIsOperatorNode(out)){
+      out.push(parseMathAtom(tokens, state, true));
+      continue;
+    }
+    out.push(tokenNode(tok));
+    state.i += 1;
+  }
+  return out;
+}
+function nodesToML(nodes){
+  return nodes.map(nodeToML).join("");
+}
+function wrapNode(node){
+  return nodeToML(node);
+}
+function nodeToML(node){
+  if(!node) return "";
+  if(node.kind === "num") return `<mn>${escapeHtml(node.value)}</mn>`;
+  if(node.kind === "id") return `<mi>${escapeHtml(node.value)}</mi>`;
+  if(node.kind === "ellipsis") return `<mo>…</mo>`;
+  if(node.kind === "op") return opToML(node.value);
+  if(node.kind === "text") return `<mtext>${escapeHtml(node.value)}</mtext>`;
+  if(node.kind === "paren") return `<mrow><mo>(</mo>${nodesToML(node.inner)}<mo>)</mo></mrow>`;
+  if(node.kind === "unary") return `<mrow><mo>−</mo>${nodeToML(node.atom)}</mrow>`;
+  if(node.kind === "sup") return `<msup>${wrapNode(node.base)}${wrapNode(node.exp)}</msup>`;
+  return "";
+}
+function splitTopLevel(raw, separator){
+  const s = normaliseDisplayMath(raw);
+  const out = [];
+  let depth = 0;
+  let start = 0;
+  for(let i=0;i<s.length;i++){
+    const ch = s[i];
+    if(ch === "(") depth += 1;
+    else if(ch === ")") depth = Math.max(0, depth - 1);
+    else if(depth === 0 && ch === separator){
+      out.push(s.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  out.push(s.slice(start).trim());
+  return out;
+}
+function splitComparators(raw){
+  const s = normaliseDisplayMath(raw);
+  const parts = [];
+  const ops = [];
+  let depth = 0;
+  let start = 0;
+  for(let i=0;i<s.length;i++){
+    const ch = s[i];
+    if(ch === "(") depth += 1;
+    else if(ch === ")") depth = Math.max(0, depth - 1);
+    else if(depth === 0){
+      const two = s.slice(i, i+2);
+      if(["<=",">=","!="].includes(two)){
+        parts.push(s.slice(start, i).trim());
+        ops.push(two);
+        start = i + 2;
+        i += 1;
+        continue;
+      }
+      if(["<",">","="].includes(ch)){
+        parts.push(s.slice(start, i).trim());
+        ops.push(ch);
+        start = i + 1;
+      }
+    }
+  }
+  parts.push(s.slice(start).trim());
+  return {parts, ops};
+}
+function exprToML(raw){
+  const tokens = tokeniseDisplayMath(raw);
+  const state = {i:0};
+  return nodesToML(parseMathGroup(tokens, state, null));
+}
+function relationToML(raw){
+  const {parts, ops} = splitComparators(raw);
+  if(!ops.length) return exprToML(raw);
+  let out = exprToML(parts[0]);
+  for(let i=0;i<ops.length;i++){
+    out += opToML(ops[i]);
+    out += exprToML(parts[i+1]);
+  }
+  return out;
+}
+function mathBodyML(raw){
+  const s = normaliseDisplayMath(raw);
+  const commaParts = splitTopLevel(s, ",");
+  if(commaParts.length > 1){
+    return commaParts.map(part => part === "…" ? `<mo>…</mo>` : relationToML(part)).join(`<mo>,</mo>`);
+  }
+  return relationToML(s);
+}
+function mathHTML(raw, display="inline"){
+  const body = mathBodyML(raw);
+  const cls = display === "block" ? "mathline" : "math-inline";
+  const mode = display === "block" ? "block" : "inline";
+  return `<span class="${cls}"><math xmlns="${MNS}" display="${mode}"><mrow>${body}</mrow></math></span>`;
+}
+function rawMathHTML(body, display="inline"){
+  const cls = display === "block" ? "mathline" : "math-inline";
+  const mode = display === "block" ? "block" : "inline";
+  return `<span class="${cls}"><math xmlns="${MNS}" display="${mode}"><mrow>${body}</mrow></math></span>`;
+}
+function mlMi(name){ return `<mi>${escapeHtml(name)}</mi>`; }
+function mlMn(value){ return `<mn>${escapeHtml(fmt(value))}</mn>`; }
+function mlMo(op){
+  const map = {"-":"−","+":"+","=":"=","(":"(",")":")",",":",","·":"·"};
+  return `<mo>${map[op] ?? escapeHtml(op)}</mo>`;
+}
+function mlRow(){
+  return Array.from(arguments).join("");
+}
+function mlParen(body){
+  return `<mrow><mo>(</mo>${body}<mo>)</mo></mrow>`;
+}
+function mlFrac(num, den){
+  return `<mfrac><mrow>${num}</mrow><mrow>${den}</mrow></mfrac>`;
+}
+function mlSup(base, exp){
+  return `<msup><mrow>${base}</mrow><mrow>${exp}</mrow></msup>`;
+}
+function mlPi(){
+  return `<mi>π</mi>`;
+}
+
+function tupleMathHTML(values, display="inline"){
+  return mathHTML(`(${(values || []).map(v=>fmt(v)).join(",")})`, display);
+}
+function choiceLabelHtml(value){
+  const s = String(value ?? "");
+  return looksMathy(s) ? mathHTML(s, "inline") : escapeHtml(s);
+}
+function prettyExpr(expr){
+  return mathHTML(expr, "inline");
+}
+function plainExpr(expr){
+  return mathHTML(expr, "inline");
+}
+function choiceLabel(options, value){
+  const hit = (options || []).find(o=>String(o.value)===String(value));
+  if(hit) return hit.label;
+  return choiceLabelHtml(value);
+}
+function cleanTextFragment(text){
+  return String(text ?? "")
+    .replace(/\s+/g, " ")
+    .replace(/^[,;:.!?]\s*/, "")
+    .trim();
+}
+function appendTextLine(target, text){
+  const t = cleanTextFragment(text);
+  if(!t || /^[,;:.!?]+$/.test(t)) return;
+  const div = document.createElement("div");
+  div.className = "textline";
+  div.textContent = t;
+  target.appendChild(div);
+}
+function appendMathHtml(target, html){
+  const holder = document.createElement("div");
+  holder.innerHTML = html.trim();
+  if(holder.firstElementChild) target.appendChild(holder.firstElementChild);
+}
+function appendBoldLine(target, text){
+  const t = String(text ?? "").trim();
+  if(!t) return;
+  if(looksMathy(t)){
+    appendMathHtml(target, mathHTML(t, "block"));
+    return;
+  }
+  const div = document.createElement("div");
+  div.className = "textline";
+  const strong = document.createElement("strong");
+  strong.textContent = t;
+  div.appendChild(strong);
+  target.appendChild(div);
+}
+function appendMathElement(target, element){
+  const wrap = document.createElement("span");
+  wrap.className = "mathline";
+  wrap.appendChild(element.cloneNode(true));
+  target.appendChild(wrap);
+}
+function reflowQuestionText(root){
+  (root.querySelectorAll(".qtext") || []).forEach(box=>{
+    const rebuilt = document.createElement("div");
+    let textBuffer = "";
+    Array.from(box.childNodes).forEach(node=>{
+      if(node.nodeType === Node.TEXT_NODE){
+        textBuffer += node.textContent;
+        return;
+      }
+      if(node.nodeType !== Node.ELEMENT_NODE) return;
+      const el = node;
+      if(el.tagName === "BR"){
+        appendTextLine(rebuilt, textBuffer);
+        textBuffer = "";
+        return;
+      }
+      if(el.classList.contains("graphbox")){
+        appendTextLine(rebuilt, textBuffer);
+        textBuffer = "";
+        rebuilt.appendChild(el.cloneNode(true));
+        return;
+      }
+      if(el.classList.contains("endmark")){
+        const existing = rebuilt.lastElementChild;
+        if(existing && existing.classList.contains("textline")){
+          existing.append(" ");
+          existing.appendChild(el.cloneNode(true));
+        }else{
+          appendTextLine(rebuilt, textBuffer);
+          textBuffer = "";
+          const div = document.createElement("div");
+          div.className = "textline";
+          div.appendChild(el.cloneNode(true));
+          rebuilt.appendChild(div);
+        }
+        return;
+      }
+      if(el.classList.contains("formula") || el.querySelector("math") || el.tagName === "MATH"){
+        appendTextLine(rebuilt, textBuffer);
+        textBuffer = "";
+        appendMathElement(rebuilt, el);
+        return;
+      }
+      if(el.tagName === "B" || el.tagName === "STRONG"){
+        appendTextLine(rebuilt, textBuffer);
+        textBuffer = "";
+        appendBoldLine(rebuilt, el.textContent);
+        return;
+      }
+      textBuffer += " " + el.textContent;
+    });
+    appendTextLine(rebuilt, textBuffer);
+    box.innerHTML = "";
+    box.appendChild(rebuilt);
+  });
+}
+
+function normaliseMathInput(raw){
+  return String(raw ?? "")
+    .trim()
+    .replace(/[−–—]/g,"-")
+    .replace(/\s+/g,"")
+    .replace(/×/g,"*")
+    .replace(/²/g,"^2")
+    .replace(/³/g,"^3");
+}
+function tokenizeExpr(raw){
+  const s = normaliseMathInput(raw);
+  if(!s) return [];
+  const out = [];
+  let i = 0;
+  while(i < s.length){
+    const ch = s[i];
+    if(/[0-9.]/.test(ch)){
+      let j = i + 1;
+      while(j < s.length && /[0-9.]/.test(s[j])) j++;
+      const num = s.slice(i, j);
+      if((num.match(/\./g) || []).length > 1) return null;
+      out.push({type:"num", value:num});
+      i = j;
+      continue;
+    }
+    if(/[a-z]/i.test(ch)){
+      out.push({type:"id", value:ch.toLowerCase()});
+      i += 1;
+      continue;
+    }
+    if(ch === "("){ out.push({type:"lparen", value:ch}); i += 1; continue; }
+    if(ch === ")"){ out.push({type:"rparen", value:ch}); i += 1; continue; }
+    if("+-*/^".includes(ch)){ out.push({type:"op", value:ch}); i += 1; continue; }
+    return null;
+  }
+  return out;
+}
+function exprToJs(raw){
+  const toks = tokenizeExpr(raw);
+  if(toks===null) return null;
+  const out = [];
+  const leftCanMul = new Set(["num","id","rparen"]);
+  const rightCanMul = new Set(["num","id","lparen"]);
+  for(let i=0;i<toks.length;i++){
+    const prev = toks[i-1];
+    const cur = toks[i];
+    if(prev && leftCanMul.has(prev.type) && rightCanMul.has(cur.type)){
+      out.push("*");
+    }
+    out.push(cur.value);
+  }
+  return out.join("").replace(/\^/g,"**");
+}
+function varsInExpr(raw){
+  const toks = tokenizeExpr(raw);
+  if(toks===null) return [];
+  return [...new Set(toks.filter(t=>t.type==="id").map(t=>t.value))].sort();
+}
+function evalExpr(raw, assign){
+  const js = exprToJs(raw);
+  if(!js) return null;
+  const vars = Object.keys(assign || {});
+  const vals = vars.map(k => assign[k]);
+  try{
+    const f = Function(...vars, `"use strict"; return (${js});`);
+    const v = f(...vals);
+    return Number.isFinite(v) ? v : null;
+  }catch(err){
+    return null;
+  }
+}
+function exprEquivalent(user, expected){
+  const u = normaliseMathInput(user);
+  const e = normaliseMathInput(expected);
+  if(!u || !e) return false;
+  const vars = [...new Set(varsInExpr(u).concat(varsInExpr(e)))];
+  if(vars.length===0){
+    const uv = evalExpr(u, {});
+    const ev = evalExpr(e, {});
+    return uv!==null && ev!==null && close(uv, ev, 1e-8);
+  }
+  const seeds = [
+    [2,3,4,5,6,7,8],
+    [1,-2,3,-4,5,-6,7],
+    [3,1,-2,4,-5,2,-3],
+    [-1,2,-3,4,-5,6,-7],
+    [4,2,1,3,5,7,9],
+    [5,-1,2,-3,4,-2,6]
+  ];
+  for(const row of seeds){
+    const assign = {};
+    vars.forEach((v,i)=> assign[v] = row[i % row.length]);
+    const uv = evalExpr(u, assign);
+    const ev = evalExpr(e, assign);
+    if(uv===null || ev===null) return false;
+    if(!close(uv, ev, Math.max(1e-8, Math.abs(ev)*1e-8))) return false;
+  }
+  return true;
+}
+function factorisedEquivalent(user, expected){
+  const s = String(user ?? "");
+  if(!/[()]/.test(s)) return false;
+  return exprEquivalent(s, expected);
+}
+function normaliseRelationInput(raw){
+  return String(raw ?? "")
+    .trim()
+    .replace(/\s+/g,"")
+    .replace(/[−–—]/g,"-")
+    .replace(/≤/g,"<=")
+    .replace(/≥/g,">=")
+    .replace(/≠/g,"!=");
+}
+function relationEquivalent(user, expected){
+  return normaliseRelationInput(user) === normaliseRelationInput(expected);
+}
+function splitEquation(raw){
+  const s = String(raw ?? "").trim();
+  const parts = s.split("=");
+  if(parts.length !== 2) return null;
+  return {left:parts[0].trim(), right:parts[1].trim()};
+}
+function equationEquivalent(user, expected){
+  const u = splitEquation(user);
+  const e = splitEquation(expected);
+  if(!u || !e) return false;
+  return (
+    (exprEquivalent(u.left, e.left) && exprEquivalent(u.right, e.right)) ||
+    (exprEquivalent(u.left, e.right) && exprEquivalent(u.right, e.left))
+  );
+}
+
+function cartesianSVG(opts){
+  const w = opts.width || 320;
+  const h = opts.height || 240;
+  const p = 30;
+  const xMin = opts.xMin, xMax = opts.xMax, yMin = opts.yMin, yMax = opts.yMax;
+  const X = x => p + (x - xMin) * (w - 2*p) / (xMax - xMin);
+  const Y = y => h - p - (y - yMin) * (h - 2*p) / (yMax - yMin);
+  const xStep = opts.xStep || 1;
+  const yStep = opts.yStep || 1;
+  let grid = "";
+  for(let x=Math.ceil(xMin / xStep) * xStep; x<=xMax + 1e-9; x+=xStep){
+    grid += `<line x1="${X(x)}" y1="${Y(yMin)}" x2="${X(x)}" y2="${Y(yMax)}" stroke="#e5e7eb" stroke-width="1"/>`;
+    if(x!==0) grid += `<text x="${X(x)}" y="${Y(0)+14}" font-size="11" text-anchor="middle" fill="#64748b">${x}</text>`;
+  }
+  for(let y=Math.ceil(yMin / yStep) * yStep; y<=yMax + 1e-9; y+=yStep){
+    grid += `<line x1="${X(xMin)}" y1="${Y(y)}" x2="${X(xMax)}" y2="${Y(y)}" stroke="#e5e7eb" stroke-width="1"/>`;
+    if(y!==0) grid += `<text x="${X(0)-10}" y="${Y(y)+4}" font-size="11" text-anchor="end" fill="#64748b">${y}</text>`;
+  }
+  const axes = `
+    <line x1="${X(xMin)}" y1="${Y(0)}" x2="${X(xMax)}" y2="${Y(0)}" stroke="#0f172a" stroke-width="1.4"/>
+    <line x1="${X(0)}" y1="${Y(yMin)}" x2="${X(0)}" y2="${Y(yMax)}" stroke="#0f172a" stroke-width="1.4"/>
+    <text x="${X(xMax)-4}" y="${Y(0)-6}" font-size="12" text-anchor="end" fill="#0f172a">x</text>
+    <text x="${X(0)+8}" y="${Y(yMax)+12}" font-size="12" text-anchor="start" fill="#0f172a">y</text>
+  `;
+  let content = "";
+  (opts.lines || []).forEach(line=>{
+    const pts = [];
+    for(let x=xMin; x<=xMax; x += 0.05){
+      const y = line.m * x + line.c;
+      pts.push(`${X(x)},${Y(y)}`);
+    }
+    content += `<polyline points="${pts.join(" ")}" fill="none" stroke="${line.stroke || "#2563eb"}" stroke-width="${line.width || 2.4}"/>`;
+  });
+  (opts.curves || []).forEach(curve=>{
+    const pts = [];
+    for(let x=xMin; x<=xMax; x += 0.03){
+      const y = curve.a*x*x + curve.b*x + curve.c;
+      pts.push(`${X(x)},${Y(y)}`);
+    }
+    content += `<polyline points="${pts.join(" ")}" fill="none" stroke="${curve.stroke || "#2563eb"}" stroke-width="${curve.width || 2.4}"/>`;
+  });
+  (opts.polylines || []).forEach(pl=>{
+    const pts = (pl.points || []).map(pt => `${X(pt[0])},${Y(pt[1])}`).join(" ");
+    content += `<polyline points="${pts}" fill="none" stroke="${pl.stroke || "#2563eb"}" stroke-width="${pl.width || 2.4}"/>`;
+  });
+  (opts.points || []).forEach(pt=>{
+    content += `<circle cx="${X(pt.x)}" cy="${Y(pt.y)}" r="${pt.r || 4}" fill="${pt.fill || "#0f172a"}"/>`;
+    if(pt.label){
+      content += `<text x="${X(pt.x)+6}" y="${Y(pt.y)-6}" font-size="12" fill="#0f172a">${escapeHtml(pt.label)}</text>`;
+    }
+  });
+  return `<div class="graphbox"><svg viewBox="0 0 ${w} ${h}" aria-label="graph">${grid}${axes}${content}</svg></div>`;
+}
+function numberLineSVG(opts){
+  const w = 320, h = 80, p = 26;
+  const min = opts.min, max = opts.max;
+  const X = x => p + (x - min) * (w - 2*p) / (max - min);
+  let ticks = "";
+  for(let x=min; x<=max; x++){
+    ticks += `<line x1="${X(x)}" y1="34" x2="${X(x)}" y2="46" stroke="#0f172a" stroke-width="1.2"/>`;
+    ticks += `<text x="${X(x)}" y="63" font-size="11" text-anchor="middle" fill="#64748b">${x}</text>`;
+  }
+  let main = `<line x1="${X(min)}" y1="40" x2="${X(max)}" y2="40" stroke="#0f172a" stroke-width="1.4"/>`;
+  if(opts.kind === "single"){
+    const cx = X(opts.value);
+    const fill = opts.inclusive ? "#2563eb" : "#fff";
+    main += `<circle cx="${cx}" cy="40" r="6" fill="${fill}" stroke="#2563eb" stroke-width="2"/>`;
+    if(opts.dir === "right"){
+      main += `<line x1="${cx}" y1="40" x2="${X(max)-10}" y2="40" stroke="#2563eb" stroke-width="3"/>`;
+      main += `<polygon points="${X(max)-10},34 ${X(max)-10},46 ${X(max)},40" fill="#2563eb"/>`;
+    }else{
+      main += `<line x1="${X(min)+10}" y1="40" x2="${cx}" y2="40" stroke="#2563eb" stroke-width="3"/>`;
+      main += `<polygon points="${X(min)+10},34 ${X(min)+10},46 ${X(min)},40" fill="#2563eb"/>`;
+    }
+  }else if(opts.kind === "between"){
+    const x1 = X(opts.left), x2 = X(opts.right);
+    main += `<line x1="${x1}" y1="40" x2="${x2}" y2="40" stroke="#2563eb" stroke-width="3"/>`;
+    main += `<circle cx="${x1}" cy="40" r="6" fill="${opts.leftInclusive ? "#2563eb" : "#fff"}" stroke="#2563eb" stroke-width="2"/>`;
+    main += `<circle cx="${x2}" cy="40" r="6" fill="${opts.rightInclusive ? "#2563eb" : "#fff"}" stroke="#2563eb" stroke-width="2"/>`;
+  }
+  return `<div class="graphbox"><svg viewBox="0 0 ${w} ${h}" aria-label="number line">${main}${ticks}</svg></div>`;
+}
+function ruleMachineHTML(steps){
+  const boxes = steps.map(s=>`<span style="display:inline-flex;align-items:center;justify-content:center;border:1px solid #cbd5e1;border-radius:.55rem;padding:.3rem .6rem;min-width:70px;background:#fff;font-weight:900">${escapeHtml(s)}</span>`).join(`<span style="font-weight:900;color:#64748b">→</span>`);
+  return `<div class="graphbox" style="padding:.7rem .85rem">${boxes}</div>`;
+}
+
+function partNumber(id, textHtml, marks, value){
+  return {marks, textHtml, input:{kind:"number", id}, answer:{type:"number", value}};
+}
+function partInteger(id, textHtml, marks, value){
+  return {marks, textHtml, input:{kind:"integer", id}, answer:{type:"integer", value}};
+}
+function partPair(id, textHtml, marks, value, opts={}){
+  return {marks, textHtml, input:{kind:"pair", id, labels:opts.labels || ["",""], placeholders:opts.placeholders || ["a","b"]}, answer:{type:"pair", value}};
+}
+function partTriple(id, textHtml, marks, value, opts={}){
+  return {marks, textHtml, input:{kind:"triple", id, labels:opts.labels || ["","",""], placeholders:opts.placeholders || ["a","b","c"]}, answer:{type:"triple", value}};
+}
+function partMulti(id, textHtml, marks, inputs, answers){
+  return {marks, textHtml, input:{kind:"multi", id, inputs}, answer:{type:"multi", items:answers}};
+}
+
+function partGradedNumber(id, textHtml, marks, value, partials=[]){
+  return {marks, textHtml, input:{kind:"number", id}, answer:{type:"gradedNumber", value, partials}};
+}
+function partGradedInteger(id, textHtml, marks, value, partials=[]){
+  return {marks, textHtml, input:{kind:"integer", id}, answer:{type:"gradedInteger", value, partials}};
+}
+
+function partChoice(id, textHtml, marks, options, value){
+  return {marks, textHtml, input:{kind:"choice", id, options}, answer:{type:"choice", value}};
+}
+function partExpr(id, textHtml, marks, value, factorised=false){
+  return {marks, textHtml, input:{kind:"expr", id}, answer:{type: factorised ? "exprFactorised" : "expr", value}};
+}
+function partEquation(id, textHtml, marks, value){
+  return {marks, textHtml, input:{kind:"equation", id}, answer:{type:"equation", value}};
+}
+function partRelation(id, textHtml, marks, value){
+  return {marks, textHtml, input:{kind:"relation", id}, answer:{type:"relation", value}};
+}
+function partIneq(id, textHtml, marks, value, variable="x"){
+  return {marks, textHtml, input:{kind:"ineq", id, variable}, answer:{type:"ineq", value:{variable, ...value}}};
+}
+
+function formatChoiceOptions(values){
+  return values.map(v => ({value:v, label:choiceLabelHtml(v)}));
+}
+function Q(topicCode, marksTotal, paperMode, parts, options={}){
+  return {topicCode, marksTotal, paperMode, parts, stemHtml: options.stemHtml || ""};
+}
+
+const A3_SCENARIO_COPY = {
+  "Cinema Snack Deal": "A cinema uses the formula below to calculate the total cost S of a snack deal.",
+  "School Rewards (Indices)": "A school reward scheme uses the formula below to calculate the number of points P earned.",
+  "Bike Hire (Brackets)": "A bike hire company uses the formula below to calculate the total cost C of a hire.",
+  "Science Club Mix (Indices)": "A science club uses the formula below to calculate the value M for a mixture.",
+  "Charity Sponsorship (Brackets)": "A charity event uses the formula below to calculate the total amount R raised.",
+  "Taxi Fare": "A taxi company uses the formula below to calculate the total fare T for a journey.",
+  "Energy Use": "An energy company uses the formulae below to model two quantities, A and B.",
+  "Recipe Scaling": "A recipe is scaled using the formulae below to work out two quantities, F and G.",
+  "Mobile Plan": "A mobile plan uses the formulae below to calculate a monthly amount M and an extra amount E.",
+  "School Trip Cost": "A school trip organiser uses the formulae below to calculate two costs, C and D.",
+  "Theme Park Tickets": "A theme park uses the formulae below to calculate adult ticket cost A and child ticket cost C.",
+  "Training Session": "A training session uses the formulae below to calculate a warm-up time W and a drills time D.",
+  "Science Lab": "A science lab uses the formulae below to calculate a powder mass P and a water volume V.",
+  "Mobile Data Plan": "A mobile data plan uses the formulae below to calculate a monthly cost M and an extra charge E.",
+  "Delivery Company": "A delivery company uses the formulae below to calculate a distance charge D, a priority fee P and a total cost T."
+};
+
+function joinOuterHtml(nodes){
+  return (nodes || []).map(node=>{
+    if(!node) return "";
+    if(node.outerHTML) return node.outerHTML;
+    const wrap = document.createElement("div");
+    wrap.appendChild(node.cloneNode(true));
+    return wrap.innerHTML;
+  }).join("");
+}
+function splitQuestionForRender(q){
+  const out = {stemHtml: q.stemHtml || "", parts: (q.parts || []).slice()};
+  if(q.topicCode !== "A3" || !q.parts || q.parts.length < 2 || out.stemHtml) return out;
+
+  const first = q.parts[0];
+  if(!first || !first.textHtml) return out;
+
+  const holder = document.createElement("div");
+  holder.innerHTML = first.textHtml;
+  const blocks = Array.from(holder.children).filter(node=>{
+    const text = (node.textContent || "").trim();
+    return text || node.querySelector("math");
+  });
+  if(blocks.length < 3) return out;
+
+  const titleBlock = blocks[0];
+  const titleText = (titleBlock.textContent || "").trim();
+  const looksLikeScenario = !!titleBlock.querySelector("b,strong") || /Deal|Rewards|Hire|Mix|Sponsorship|Fare|Energy|Recipe|Plan|Cost|Tickets|Session|Lab|Company/i.test(titleText);
+  if(!titleText || !looksLikeScenario) return out;
+
+  const stemNodes = blocks.slice(1, -1);
+  if(!stemNodes.length) return out;
+
+  const stemParts = [];
+  stemParts.push(`<div class="scenario-title">${escapeHtml(titleText)}</div>`);
+  const intro = A3_SCENARIO_COPY[titleText] || `${titleText} uses the formulae shown below.`;
+  stemParts.push(`<div class="textline">${escapeHtml(intro)}</div>`);
+  stemParts.push(joinOuterHtml(stemNodes));
+
+  const parts = q.parts.slice();
+  parts[0] = {...first, textHtml: joinOuterHtml([blocks[blocks.length - 1]])};
+
+  out.stemHtml = stemParts.join("");
+  out.parts = parts;
+  return out;
+}
+
+const topicSel = document.getElementById("topicSel");
+const marksSel = document.getElementById("marksSel");
+const calcSel  = document.getElementById("calcSel");
+const preview  = document.getElementById("preview");
+const fb       = document.getElementById("fb");
+const regenBtn = document.getElementById("regenBtn");
+const checkBtn = document.getElementById("checkBtn");
+const revealBtn= document.getElementById("revealBtn");
+let current = null;
+function initTopicDropdown(){
+  TOPICS.forEach(t=>{
+    const o = document.createElement("option");
+    o.value = t.code;
+    o.textContent = `${t.code} — ${t.name}`;
+    topicSel.appendChild(o);
+  });
+  topicSel.value = "A1";
+}
+function paperTagHtml(paperMode){
+  return paperMode==="calc"
+    ? `<span class="nc-tag calc">CALCULATOR</span>`
+    : `<span class="nc-tag nc">NON‑CALCULATOR</span>`;
+}
+function renderInput(input){
+  if(!input) return "";
+  const id = input.id;
+  if(input.kind === "integer" || input.kind === "number"){
+    return `<input id="${id}" type="text" inputmode="decimal" placeholder="answer" />`;
+  }
+  if(input.kind === "expr"){
+    return `<input id="${id}" class="exprinput" type="text" placeholder="expression" />`;
+  }
+  if(input.kind === "equation"){
+    return `<input id="${id}" class="exprinput" type="text" placeholder="equation" />`;
+  }
+  if(input.kind === "relation"){
+    return `<input id="${id}" class="exprinput" type="text" placeholder="inequality" />`;
+  }
+  if(input.kind === "multi"){
+    const subs = input.inputs || [];
+    return `
+      <span class="multibox">
+        ${subs.map((s, i)=>{
+          const sid = `${id}_${i}`;
+          const ph = escapeAttr(s.placeholder || (s.kind==="expr" ? "expression" : "answer"));
+          const cls = (s.kind==="expr" || s.kind==="equation" || s.kind==="relation") ? "exprinput" : "";
+          const mode = (s.kind==="expr" || s.kind==="equation" || s.kind==="relation") ? "" : ` inputmode="decimal"`;
+          return `<input id="${sid}" class="${cls}" type="text"${mode} placeholder="${ph}" />`;
+        }).join("")}
+      </span>
+    `;
+  }
+  if(input.kind === "pair"){
+    const l = input.labels || ["",""];
+    const p = input.placeholders || ["a","b"];
+    return `
+      <span class="twobox">
+        ${l[0] ? `<span class="inputlabel">${choiceLabelHtml(l[0])}</span>` : ""}
+        <input id="${id}A" type="text" inputmode="decimal" placeholder="${escapeAttr(p[0])}" />
+        ${l[1] ? `<span class="inputlabel">${choiceLabelHtml(l[1])}</span>` : ""}
+        <input id="${id}B" type="text" inputmode="decimal" placeholder="${escapeAttr(p[1])}" />
+      </span>
+    `;
+  }
+  if(input.kind === "triple"){
+    const l = input.labels || ["","",""];
+    const p = input.placeholders || ["a","b","c"];
+    return `
+      <span class="threebox">
+        ${l[0] ? `<span class="inputlabel">${choiceLabelHtml(l[0])}</span>` : ""}
+        <input id="${id}A" type="text" inputmode="decimal" placeholder="${escapeAttr(p[0])}" />
+        ${l[1] ? `<span class="inputlabel">${choiceLabelHtml(l[1])}</span>` : ""}
+        <input id="${id}B" type="text" inputmode="decimal" placeholder="${escapeAttr(p[1])}" />
+        ${l[2] ? `<span class="inputlabel">${choiceLabelHtml(l[2])}</span>` : ""}
+        <input id="${id}C" type="text" inputmode="decimal" placeholder="${escapeAttr(p[2])}" />
+      </span>
+    `;
+  }
+  if(input.kind === "choice"){
+    return `
+      <div class="choicegroup" id="${id}_wrap">
+        ${(input.options || []).map((o, idx)=>`
+          <label class="choicecard">
+            <input type="radio" name="${id}" value="${escapeAttr(o.value)}" />
+            <span class="choicelabel">${o.label}</span>
+          </label>
+        `).join("")}
+      </div>
+    `;
+  }
+  if(input.kind === "ineq"){
+    return `
+      <span class="ineqbox">
+        <span class="inputlabel">${choiceLabelHtml(input.variable || "x")}</span>
+        <select id="${id}S" style="min-width:92px">
+          <option value="">symbol</option>
+          <option value="<">&lt;</option>
+          <option value="<=">≤</option>
+          <option value=">">&gt;</option>
+          <option value=">=">≥</option>
+        </select>
+        <input id="${id}N" type="text" inputmode="decimal" placeholder="value" style="min-width:110px" />
+      </span>
+    `;
+  }
+  return `<input id="${id}" type="text" inputmode="decimal" placeholder="answer" />`;
+}
+function renderQuestion(q){
+  const topic = TOPICS.find(t=>t.code===q.topicCode);
+  const display = splitQuestionForRender(q);
+  const parts = display.parts || q.parts || [];
+  const multi = parts.length > 1;
+
+  function injectLabel(html, idx){
+    const letter = String.fromCharCode(97 + idx); // a, b, c...
+    const label = `(${letter})`;
+    let out = String(html ?? "");
+    const marker = '<div class="textline">';
+    if(out.includes(marker)){
+      return out.replace(marker, `<div class="textline"><span class="partprefix">${label}</span> `);
+    }
+    return `<div class="textline"><span class="partprefix">${label}</span> </div>` + out;
+  }
+
+  const renderedParts = parts.map((p, idx)=>{
+    const textHtml = multi ? injectLabel(p.textHtml, idx) : p.textHtml;
+    return {...p, _renderHtml: textHtml};
+  });
+
+  preview.innerHTML = `
+    <div class="qpanel">
+      <div class="qhead">
+        <h3>${q.topicCode} — ${topic ? topic.name : q.topicCode} <span class="badge">[${q.marksTotal} mark${q.marksTotal===1?"":"s"}]</span></h3>
+        ${paperTagHtml(q.paperMode)}
+      </div>
+      <div class="qbody">
+        ${display.stemHtml ? `<section class="stemsection">${display.stemHtml}</section>` : ""}
+        ${renderedParts.map((p)=>`
+          <section class="partsection">
+            <div class="line">
+              <div class="qtext">${p._renderHtml}${(p.input && p.input.kind==="choice") ? renderInput(p.input) : ""}</div>
+              <div class="answercell">${(p.input && p.input.kind==="choice") ? "" : renderInput(p.input)}</div>
+            </div>
+          </section>
+        `).join("")}
+      </div>
+    </div>
+  `;
+  fb.style.display = "none";
+  fb.className = "feedback";
+  fb.textContent = "";
+}
+function clearMarks(){
+  preview.querySelectorAll("input,select,.choicegroup").forEach(el=>el.classList.remove("ok","bad"));
+}
+function markEls(els, ok){
+  (els || []).forEach(el=>{
+    if(el){ el.classList.remove("ok","bad"); el.classList.add(ok ? "ok" : "bad"); }
+  });
+}
+function getUserAnswerForPart(part){
+  const id = part.input.id;
+  if(part.input.kind === "integer"){
+    const el = document.getElementById(id);
+    const x = asNum(el ? el.value : "");
+    return {ok:Number.isInteger(x), value:x, els:[el]};
+  }
+  if(part.input.kind === "number"){
+    const el = document.getElementById(id);
+    const x = asNum(el ? el.value : "");
+    return {ok:Number.isFinite(x), value:x, els:[el]};
+  }
+  if(part.input.kind === "expr"){
+    const el = document.getElementById(id);
+    const v = String(el ? el.value : "").trim();
+    return {ok:!!v, value:v, els:[el]};
+  }
+  if(part.input.kind === "equation"){
+    const el = document.getElementById(id);
+    const v = String(el ? el.value : "").trim();
+    return {ok:!!v, value:v, els:[el]};
+  }
+  if(part.input.kind === "relation"){
+    const el = document.getElementById(id);
+    const v = String(el ? el.value : "").trim();
+    return {ok:!!v, value:v, els:[el]};
+  }
+  if(part.input.kind === "multi"){
+    const subs = part.input.inputs || [];
+    const values = [];
+    const els = [];
+    subs.forEach((s, i)=>{
+      const el = document.getElementById(id + "_" + i);
+      els.push(el);
+      if(!el){ values.push(null); return; }
+      if(s.kind === "integer" || s.kind === "number"){
+        values.push(asNum(el.value));
+      }else{
+        values.push(String(el.value).trim());
+      }
+    });
+    return {ok:true, value:values, els};
+  }
+  if(part.input.kind === "pair"){
+    const aEl = document.getElementById(id+"A");
+    const bEl = document.getElementById(id+"B");
+    const a = asNum(aEl ? aEl.value : "");
+    const b = asNum(bEl ? bEl.value : "");
+    return {ok:Number.isFinite(a) && Number.isFinite(b), value:[a,b], els:[aEl,bEl]};
+  }
+  if(part.input.kind === "triple"){
+    const aEl = document.getElementById(id+"A");
+    const bEl = document.getElementById(id+"B");
+    const cEl = document.getElementById(id+"C");
+    const a = asNum(aEl ? aEl.value : "");
+    const b = asNum(bEl ? bEl.value : "");
+    const c = asNum(cEl ? cEl.value : "");
+    return {ok:Number.isFinite(a) && Number.isFinite(b) && Number.isFinite(c), value:[a,b,c], els:[aEl,bEl,cEl]};
+  }
+  if(part.input.kind === "choice"){
+    const wrap = document.getElementById(id+"_wrap");
+    const el = preview.querySelector(`input[name="${id}"]:checked`);
+    const v = String(el ? el.value : "");
+    return {ok:!!v, value:v, els:[wrap]};
+  }
+  if(part.input.kind === "ineq"){
+    const sEl = document.getElementById(id+"S");
+    const nEl = document.getElementById(id+"N");
+    const sym = String(sEl ? sEl.value : "");
+    const num = asNum(nEl ? nEl.value : "");
+    return {ok:!!sym && Number.isFinite(num), value:{sym, num}, els:[sEl,nEl]};
+  }
+  const el = document.getElementById(id);
+  const x = asNum(el ? el.value : "");
+  return {ok:Number.isFinite(x), value:x, els:[el]};
+}
+function comparePart(expected, got){
+  if(expected.type === "integer") return Number.isInteger(got.value) && got.value === expected.value;
+  if(expected.type === "number") return Number.isFinite(got.value) && close(got.value, expected.value, Math.max(1e-8, Math.abs(expected.value)*1e-8));
+  if(expected.type === "pair"){
+    return close(got.value[0], expected.value[0], 1e-8) && close(got.value[1], expected.value[1], 1e-8);
+  }
+  if(expected.type === "triple"){
+    return close(got.value[0], expected.value[0], 1e-8) && close(got.value[1], expected.value[1], 1e-8) && close(got.value[2], expected.value[2], 1e-8);
+  }
+  if(expected.type === "choice"){
+    return String(got.value) === String(expected.value);
+  }
+  if(expected.type === "ineq"){
+    return String(got.value.sym) === String(expected.value.sym) && close(got.value.num, expected.value.num, 1e-8);
+  }
+  if(expected.type === "equation"){
+    return equationEquivalent(got.value, expected.value);
+  }
+  if(expected.type === "relation"){
+    return relationEquivalent(got.value, expected.value);
+  }
+  if(expected.type === "expr"){
+    return exprEquivalent(got.value, expected.value);
+  }
+  if(expected.type === "exprFactorised"){
+    return factorisedEquivalent(got.value, expected.value);
+  }
+  return false;
+}
+function scoreFromExpected(expected, got, partMarks){
+  if(!expected) return 0;
+
+  if(expected.type === "gradedNumber" || expected.type === "gradedInteger"){
+    if(!got.ok || !Number.isFinite(got.value)) return 0;
+    const tol = Math.max(1e-8, Math.abs(expected.value)*1e-8);
+    if(close(got.value, expected.value, tol)) return partMarks;
+    if(partMarks <= 1) return 0;
+
+    let best = 0;
+    (expected.partials || []).forEach(p=>{
+      if(!p || !Number.isFinite(p.value)) return;
+      const mtol = Math.max(1e-8, Math.abs(p.value)*1e-8);
+      if(close(got.value, p.value, mtol)){
+        const pm = Math.max(0, Math.min(partMarks - 1, Number(p.marks || 0)));
+        best = Math.max(best, pm);
+      }
+    });
+    return best;
+  }
+
+  const ok = got.ok && comparePart(expected, got);
+  return ok ? partMarks : 0;
+}
+
+function markCurrent(){
+  if(!current) return;
+  clearMarks();
+  let score = 0;
+
+  current.parts.forEach(p=>{
+    const got = getUserAnswerForPart(p);
+
+    if(p.answer && p.answer.type === "multi"){
+      const items = p.answer.items || [];
+      const inputs = (p.input && p.input.inputs) ? p.input.inputs : [];
+      let earned = 0;
+
+      items.forEach((ans, i)=>{
+        const el = got.els[i];
+        const kind = (inputs[i] && inputs[i].kind) ? inputs[i].kind : ans.type;
+        let ok = false;
+        const v = got.value[i];
+
+        if(kind === "integer"){
+          ok = Number.isInteger(v) && v === ans.value;
+        }else if(kind === "number"){
+          ok = Number.isFinite(v) && close(v, ans.value, Math.max(1e-8, Math.abs(ans.value)*1e-8));
+        }else if(kind === "equation"){
+          ok = typeof v === "string" && v.trim() && equationEquivalent(v, ans.value);
+        }else if(kind === "relation"){
+          ok = typeof v === "string" && v.trim() && relationEquivalent(v, ans.value);
+        }else if(kind === "expr"){
+          ok = typeof v === "string" && v.trim() && exprEquivalent(v, ans.value);
+        }else{
+          ok = String(v) === String(ans.value);
+        }
+
+        markEls([el], ok);
+        if(ok) earned += 1;
+      });
+
+      score += earned;
+      return;
+    }
+
+    const earned = scoreFromExpected(p.answer, got, p.marks || 0);
+    markEls(got.els, earned > 0);
+    score += earned;
+  });
+
+  fb.style.display = "block";
+  fb.className = "feedback " + (score===current.marksTotal ? "good" : (score===0 ? "bad" : ""));
+  fb.innerHTML = `<b>Score:</b> ${score} / ${current.marksTotal}`;
+}
+function formatAnswer(p){
+  const ex = p.answer;
+
+  if(ex.type === "multi"){
+    const items = ex.items || [];
+    return items.map(it=>{
+      if(it.type === "choice") return choiceLabel(p.input.options, it.value);
+      if(it.type === "expr" || it.type === "exprFactorised") return prettyExpr(it.value);
+      if(it.type === "equation") return mathHTML(it.value, "inline");
+      if(it.type === "relation") return mathHTML(it.value, "inline");
+      if(it.type === "pair") return tupleMathHTML(it.value, "inline");
+      if(it.type === "triple") return tupleMathHTML(it.value, "inline");
+      if(it.type === "ineq") return mathHTML(`${it.value.variable}${it.value.sym}${fmt(it.value.num)}`, "inline");
+      return mathHTML(String(it.value), "inline");
+    }).join(" , ");
+  }
+
+  if(ex.type === "gradedNumber" || ex.type === "gradedInteger"){
+    return mathHTML(fmt(ex.value), "inline");
+  }
+
+  if(ex.type === "choice") return choiceLabel(p.input.options, ex.value);
+  if(ex.type === "expr" || ex.type === "exprFactorised") return prettyExpr(ex.value);
+  if(ex.type === "equation") return mathHTML(ex.value, "inline");
+  if(ex.type === "relation") return mathHTML(ex.value, "inline");
+  if(ex.type === "pair") return tupleMathHTML(ex.value, "inline");
+  if(ex.type === "triple") return tupleMathHTML(ex.value, "inline");
+  if(ex.type === "ineq") return mathHTML(`${ex.value.variable}${ex.value.sym}${fmt(ex.value.num)}`, "inline");
+  return mathHTML(String(ex.value), "inline");
+}
+function revealCurrent(){
+  if(!current) return;
+  const listType = current.parts.length > 1 ? ' type="a"' : "";
+  fb.style.display = "block";
+  fb.className = "feedback";
+  fb.innerHTML = `
+    <div><b>Answers:</b></div>
+    <ol${listType} style="margin:.5rem 0 0 1.2rem">
+      ${current.parts.map(p=>`<li>${formatAnswer(p)}</li>`).join("")}
+    </ol>
+  `;
+}
+
+function randNonZero(rng, min, max){
+  let v = 0;
+  while(v===0) v = rng.int(min, max);
+  return v;
+}
+function signed(rng, min, max){
+  return rng.choice([-1,1]) * rng.int(min, max);
+}
+function coeffStr(a, variable="x"){
+  if(a===1) return variable;
+  if(a===-1) return "-" + variable;
+  return `${a}${variable}`;
+}
+function linearExpr(a,b, variable="x"){
+  if(b===0) return coeffStr(a, variable);
+  if(a===0) return String(b);
+  return `${coeffStr(a, variable)}${b>0?"+":""}${b}`;
+}
+function quadraticExpanded(a,b,c, variable="x"){
+  const t1 = a===1 ? `${variable}^2` : (a===-1 ? `-${variable}^2` : `${a}${variable}^2`);
+  let s = t1;
+  if(b!==0) s += `${b>0?"+":""}${coeffStr(b, variable)}`;
+  if(c!==0) s += `${c>0?"+":""}${c}`;
+  return s;
+}
+function fromRoots(r1, r2, variable="x"){
+  const p1 = `(${variable}${r1<0?"+":""}${-r1})`;
+  const p2 = `(${variable}${r2<0?"+":""}${-r2})`;
+  return `${p1}${p2}`;
+}
+function lineEq(m,c){
+  return `y=${linearExpr(m,c,"x")}`;
+}
+function makeChoice(correct, wrongs, pretty=false){
+  const all = [correct].concat(wrongs.filter(w=>w!==correct)).slice(0,3);
+  const uniq = [...new Set(all.map(String))];
+  while(uniq.length < 4) uniq.push(String(correct) + "_alt_" + uniq.length);
+  return uniq.slice(0,4).map(v=>{
+    const clean = v.includes("_alt_") ? String(wrongs.find(w=>String(w)!==String(correct)) || correct) : v;
+    return {value: clean, label: pretty ? prettyExpr(clean) : choiceLabelHtml(String(clean))};
+  });
+}
+function shuffledOptions(rng, options){
+  return rng.shuffle(options);
+}
+function makeEquationChoiceOptions(rng, correct, wrongs){
+  const opts = [correct].concat(wrongs.filter(w=>w!==correct)).slice(0,3);
+  while(opts.length < 4) opts.push(correct);
+  return rng.shuffle([...new Set(opts)].map(v=>({value:v, label:choiceLabelHtml(v)})));
+}
+function lineMCQ(rng, correct, wrongs){
+  return rng.shuffle([correct].concat(wrongs.filter(w=>w!==correct)).slice(0,3))
+    .map(v=>({value:v, label:choiceLabelHtml(v)}));
+}
+function quadrantOf(x,y){
+  if(x>0 && y>0) return 1;
+  if(x<0 && y>0) return 2;
+  if(x<0 && y<0) return 3;
+  if(x>0 && y<0) return 4;
+  return 0;
+}
+function genericOptions(rng, correct, wrongs){
+  const arr = [correct, ...wrongs.filter(w=>String(w)!==String(correct))];
+  const uniq = [];
+  arr.forEach(v=>{ if(!uniq.some(u=>String(u)===String(v))) uniq.push(v); });
+  return rng.shuffle(uniq.slice(0,4).map(v=>({value:String(v), label:choiceLabelHtml(String(v))})));
+}
+function genericMathOptions(rng, correct, wrongs){
+  const arr = [correct, ...wrongs.filter(w=>String(w)!==String(correct))];
+  const uniq = [];
+  arr.forEach(v=>{ if(!uniq.some(u=>String(u)===String(v))) uniq.push(v); });
+  return rng.shuffle(uniq.slice(0,4).map(v=>({value:String(v), label:choiceLabelHtml(String(v))})));
+}
+function axisOfSymmetry(r1, r2){ return (r1 + r2)/2; }
+
+function tl(html, marks=null){
+  return `<div class="textline">${html}${marks!=null ? ` <span class="endmark">[${marks}]</span>` : ""}</div>`;
+}
+function qh(){
+  return Array.from(arguments).filter(Boolean).join("");
+}
+function bm(expr){ return mathHTML(expr, "block"); }
+function im(expr){ return mathHTML(expr, "inline"); }
+function signedNum(n){ return n>=0 ? `+${n}` : `${n}`; }
+function signedVal(n){ return n>=0 ? `+${n}` : `${n}`; }
+function shiftVar(v, n){ return `${v}${n>=0?'+':''}${n}`; }
+function termPiece(coeff, label=""){
+  if(coeff===0) return "";
+  const abs = Math.abs(coeff);
+  if(!label) return String(abs);
+  if(abs===1) return label;
+  return `${abs}${label}`;
+}
+function polyString(terms){
+  let s = "";
+  let first = true;
+  (terms || []).forEach(t=>{
+    const coeff = Number(t.coeff || 0);
+    const label = t.label || "";
+    if(coeff===0) return;
+    const piece = termPiece(coeff, label);
+    if(first){
+      s += coeff < 0 ? `-${piece}` : piece;
+      first = false;
+    }else{
+      s += coeff < 0 ? `-${piece}` : `+${piece}`;
+    }
+  });
+  return s || "0";
+}
+function pickDistinctInts(rng, min, max, count){
+  const out = [];
+  while(out.length < count){
+    const v = rng.int(min, max);
+    if(!out.includes(v)) out.push(v);
+  }
+  return out;
+}
+function nonZeroSum(rng, min, max){
+  let a=0, b=0;
+  while(a+b===0){
+    a = randNonZero(rng, min, max);
+    b = randNonZero(rng, min, max);
+  }
+  return [a,b];
+}
+function randomRoots(rng, min=-6, max=6){
+  let r1=0, r2=0;
+  while(r1===r2 || r1===0 || r2===0){
+    r1 = rng.int(min, max);
+    r2 = rng.int(min, max);
+  }
+  return r1 < r2 ? [r1,r2] : [r2,r1];
+}
+function factorFromRoots(r1, r2, variable="x"){
+  const f1 = `(${variable}${r1<0?'+':''}${-r1})`;
+  const f2 = `(${variable}${r2<0?'+':''}${-r2})`;
+  return `${f1}${f2}`;
+}
+function expandedFromRoots(r1, r2, variable="x"){
+  return quadraticExpanded(1, -(r1+r2), r1*r2, variable);
+}
+function labelledGraphSVG(opts){
+  const w = opts.width || 320;
+  const h = opts.height || 240;
+  const p = 30;
+  const xMin = opts.xMin, xMax = opts.xMax, yMin = opts.yMin, yMax = opts.yMax;
+  const X = x => p + (x - xMin) * (w - 2*p) / (xMax - xMin);
+  const Y = y => h - p - (y - yMin) * (h - 2*p) / (yMax - yMin);
+  const xStep = opts.xStep || 1;
+  const yStep = opts.yStep || 1;
+  let grid = "";
+  for(let x=Math.ceil(xMin / xStep) * xStep; x<=xMax + 1e-9; x+=xStep){
+    grid += `<line x1="${X(x)}" y1="${Y(yMin)}" x2="${X(x)}" y2="${Y(yMax)}" stroke="#e5e7eb" stroke-width="1"/>`;
+    if(x!==0) grid += `<text x="${X(x)}" y="${Y(0)+14}" font-size="11" text-anchor="middle" fill="#64748b">${x}</text>`;
+  }
+  for(let y=Math.ceil(yMin / yStep) * yStep; y<=yMax + 1e-9; y+=yStep){
+    grid += `<line x1="${X(xMin)}" y1="${Y(y)}" x2="${X(xMax)}" y2="${Y(y)}" stroke="#e5e7eb" stroke-width="1"/>`;
+    if(y!==0) grid += `<text x="${X(0)-10}" y="${Y(y)+4}" font-size="11" text-anchor="end" fill="#64748b">${y}</text>`;
+  }
+  const axes = `
+    <line x1="${X(xMin)}" y1="${Y(0)}" x2="${X(xMax)}" y2="${Y(0)}" stroke="#0f172a" stroke-width="1.4"/>
+    <line x1="${X(0)}" y1="${Y(yMin)}" x2="${X(0)}" y2="${Y(yMax)}" stroke="#0f172a" stroke-width="1.4"/>
+    <text x="${X(xMax)-4}" y="${Y(0)-6}" font-size="12" text-anchor="end" fill="#0f172a">${escapeHtml(opts.xLabel || 'x')}</text>
+    <text x="${X(0)+8}" y="${Y(yMax)+12}" font-size="12" text-anchor="start" fill="#0f172a">${escapeHtml(opts.yLabel || 'y')}</text>
+  `;
+  let content = "";
+  (opts.lines || []).forEach(line=>{
+    const pts = [];
+    for(let x=xMin; x<=xMax; x += 0.05){
+      const y = line.m * x + line.c;
+      pts.push(`${X(x)},${Y(y)}`);
+    }
+    content += `<polyline points="${pts.join(' ')}" fill="none" stroke="${line.stroke || '#2563eb'}" stroke-width="${line.width || 2.4}"/>`;
+  });
+  (opts.curves || []).forEach(curve=>{
+    const pts = [];
+    for(let x=xMin; x<=xMax; x += 0.03){
+      const y = curve.a*x*x + curve.b*x + curve.c;
+      pts.push(`${X(x)},${Y(y)}`);
+    }
+    content += `<polyline points="${pts.join(' ')}" fill="none" stroke="${curve.stroke || '#2563eb'}" stroke-width="${curve.width || 2.4}"/>`;
+  });
+  (opts.polylines || []).forEach(pl=>{
+    const pts = (pl.points || []).map(pt => `${X(pt[0])},${Y(pt[1])}`).join(' ');
+    content += `<polyline points="${pts}" fill="none" stroke="${pl.stroke || '#2563eb'}" stroke-width="${pl.width || 2.4}"/>`;
+  });
+  (opts.points || []).forEach(pt=>{
+    content += `<circle cx="${X(pt.x)}" cy="${Y(pt.y)}" r="${pt.r || 4}" fill="${pt.fill || '#0f172a'}"/>`;
+    if(pt.label){
+      content += `<text x="${X(pt.x)+6}" y="${Y(pt.y)-6}" font-size="12" fill="#0f172a">${escapeHtml(pt.label)}</text>`;
+    }
+  });
+  return `<div class="graphbox"><svg viewBox="0 0 ${w} ${h}" aria-label="graph">${grid}${axes}${content}</svg></div>`;
+}
+function nthLinearTerms(a,b,count=4){
+  const out = [];
+  for(let n=1;n<=count;n++) out.push(a*n+b);
+  return out;
+}
+function quadraticSeqTerms(a,b,c,count=6){
+  const out = [];
+  for(let n=1;n<=count;n++) out.push(a*n*n + b*n + c);
+  return out;
+}
+function fibonacciTerms(a,b,count=8){
+  const out = [a,b];
+  while(out.length < count){
+    out.push(out[out.length-1] + out[out.length-2]);
+  }
+  return out.slice(0,count);
+}
+function geometricTerms(first, ratio, count=6){
+  const out = [first];
+  while(out.length < count) out.push(out[out.length-1] * ratio);
+  return out;
+}
+function simplifyLinearFractionEquation(a,b,c){
+  return {eq:`(${shiftVar('x', b)})/${a}=${c}`, ans:a*c-b};
+}
+function unitChoiceOptions(rng, correct, wrongs){
+  return genericOptions(rng, correct, wrongs);
+}
+function solveLinearSetup(rng, difficulty){
+  if(difficulty===1){
+    const ans = randNonZero(rng, -9, 9);
+    const k = randNonZero(rng, 1, 9);
+    return {eq:`x${signedNum(k)}=${ans + k}`, ans};
+  }
+  if(difficulty===2){
+    const ans = randNonZero(rng, -9, 9);
+    const a = randNonZero(rng, 2, 9);
+    if(rng.float() < 0.5) return {eq:`${a}x=${a*ans}`, ans};
+    return {eq:`x/${a}=${ans}`, ans};
+  }
+  if(difficulty===3){
+    const ans = randNonZero(rng, -9, 9);
+    const a = randNonZero(rng, 2, 9);
+    const b = rng.int(-12, 12);
+    return {eq:`${linearExpr(a,b)}=${a*ans+b}`, ans};
+  }
+  if(difficulty===4){
+    const ans = randNonZero(rng, -8, 8);
+    let a = randNonZero(rng, 2, 8), c = randNonZero(rng, -3, 3);
+    while(c===0 || c===a) c = randNonZero(rng, -3, 3);
+    const b = rng.int(-12, 12);
+    const d = a*ans + b - c*ans;
+    return {eq:`${linearExpr(a,b)}=${linearExpr(c,d)}`, ans};
+  }
+  if(difficulty===5){
+    const ans = randNonZero(rng, -8, 8);
+    if(rng.float() < 0.5){
+      const a = randNonZero(rng, 2, 6);
+      const b = rng.int(-6, 6);
+      const rhs = a*(ans+b);
+      return {eq:`${a}(${shiftVar('x', b)})=${rhs}`, ans};
+    }
+    const den = randNonZero(rng, 2, 6);
+    const b = rng.int(-9, 9);
+    return {eq:`(${shiftVar('x', b)})/${den}=${(ans+b)/den}`, ans};
+  }
+  return {eq:'x=0', ans:0};
+}
+function solveInequalitySetup(rng, difficulty){
+  if(difficulty===1){
+    const ans = randNonZero(rng, -9, 9);
+    const k = randNonZero(rng, 1, 9);
+    return {ineq:`x${signedNum(k)}<${ans + k}`, sym:'<', num:ans};
+  }
+  if(difficulty===2){
+    const ans = randNonZero(rng, -9, 9);
+    const a = randNonZero(rng, 2, 9);
+    return {ineq:`${a}x<=${a*ans}`, sym:'<=', num:ans};
+  }
+  if(difficulty===3){
+    const ans = randNonZero(rng, -9, 9);
+    const a = randNonZero(rng, 2, 7);
+    const b = rng.int(-8, 8);
+    return {ineq:`${linearExpr(a,b)}>${a*ans+b}`, sym:'>', num:ans};
+  }
+  const ans = randNonZero(rng, -8, 8);
+  const a = randNonZero(rng, 2, 7);
+  const b = rng.int(-8, 8);
+  return {ineq:`${b}-${a}x<=${b-a*ans}`, sym:'>=', num:ans};
+}
+function buildIdentityOptions(rng, correct){
+  const pool = ['identity','equation','formula','expression','inequality'];
+  return genericOptions(rng, correct, pool.filter(x=>x!==correct));
+}
+function buildYNOptions(rng, correct){
+  return genericOptions(rng, correct, correct==='yes' ? ['no','only sometimes','cannot tell'] : ['yes','only sometimes','cannot tell']);
+}
+function buildCoeffOptions(rng, correct){
+  const base = Number(correct);
+  const vals = new Set([String(base)]);
+  const candidates = [
+    -base,
+    Math.abs(base),
+    -Math.abs(base),
+    base + 1, base - 1,
+    base + 2, base - 2,
+    base + 3, base - 3,
+    base + 4, base - 4
+  ];
+  while(vals.size < 4){
+    const v = rng.choice(candidates);
+    if(Number.isFinite(v) && v !== base) vals.add(String(v));
+  }
+  return rng.shuffle([...vals].map(v=>({value:v, label:choiceLabelHtml(v)})));
+}
+function makeA1Poly(rng, variable="x", includeConstant=true){
+  const terms = [
+    {coeff:randNonZero(rng,-15,15), label:`${variable}^3`},
+    {coeff:randNonZero(rng,-15,15), label:`${variable}^2`},
+    {coeff:randNonZero(rng,-15,15), label:`${variable}`}
+  ];
+  if(includeConstant) terms.push({coeff:randNonZero(rng,-18,18), label:""});
+  return {terms, expr:polyString(terms)};
+}
+function makeA1Identity(rng){
+  const k = randNonZero(rng,-8,8);
+  const m = randNonZero(rng,2,7);
+  return `${m}(${shiftVar('x', k)})=${m}x${signedNum(m*k)}`;
+}
+const A2_VOCAB = [
+  {
+    word:"expression",
+    definition:"An algebraic phrase made from numbers and letters with no equals sign."
+  },
+  {
+    word:"equation",
+    definition:"A statement showing that two expressions are equal."
+  },
+  {
+    word:"formula",
+    definition:"An equation that shows a rule or relationship between quantities."
+  },
+  {
+    word:"identity",
+    definition:"An equation that is true for every value of the variable."
+  },
+  {
+    word:"inequality",
+    definition:"A statement that compares values using signs such as <, >, ≤ or ≥."
+  },
+  {
+    word:"term",
+    definition:"A single part of an expression, usually separated by + or − signs."
+  },
+  {
+    word:"factor",
+    definition:"A number or algebraic quantity that multiplies with another to make a product."
+  }
+];
+function buildVocabWordOptions(rng, correctWord){
+  const wrongs = rng.shuffle(A2_VOCAB.filter(x=>x.word!==correctWord).map(x=>x.word)).slice(0,3);
+  return rng.shuffle([correctWord, ...wrongs].map(word=>({value:word, label:escapeHtml(word)})));
+}
+function buildVocabDefinitionOptions(rng, correctWord){
+  const correct = A2_VOCAB.find(x=>x.word===correctWord);
+  const wrongs = rng.shuffle(A2_VOCAB.filter(x=>x.word!==correctWord).map(x=>x.definition)).slice(0,3);
+  return rng.shuffle([correct.definition, ...wrongs].map(def=>({value:def, label:escapeHtml(def)})));
+}
+function genA1(marksTotal, paperMode, rng){
+  const families = [["x","y","z"],["a","b","c"],["p","q","r"]];
+  const familyOrder = ["x","y","z","a","b","c","p","q","r"];
+
+  function labelRank(label){
+    if(!label) return -1;
+    const base = label[0];
+    const pow = /\^3$/.test(label) ? 3 : (/\^2$/.test(label) ? 2 : 1);
+    return pow * 100 - familyOrder.indexOf(base);
+  }
+
+  function makeNotationExpression(minTerms=2, maxTerms=6){
+    const family = rng.choice(families);
+    const pool = [];
+    family.forEach(v=>{
+      pool.push(`${v}^3`);
+      pool.push(`${v}^2`);
+      pool.push(`${v}`);
+    });
+    pool.push("");
+    const count = rng.int(minTerms, maxTerms);
+    const picked = rng.shuffle(pool).slice(0, count);
+    if(picked.every(label => !label)) picked[0] = family[0];
+    const terms = picked.map(label => ({
+      label,
+      coeff: randNonZero(rng, -15, 15)
+    })).sort((a,b)=>labelRank(b.label)-labelRank(a.label));
+    return {
+      family,
+      terms,
+      expr: polyString(terms),
+      termCount: terms.length,
+      selectable: terms.filter(t=>!!t.label)
+    };
+  }
+
+  function coeffPart(id){
+    const data = makeNotationExpression(2, 6);
+    const target = rng.choice(data.selectable);
+    return partInteger(
+      id,
+      tl(`In ${im(data.expr)}, what is the coefficient of the ${im(target.label)} term?`,1),
+      1,
+      target.coeff
+    );
+  }
+
+  function countPart(id){
+    const data = makeNotationExpression(2, 6);
+    return partInteger(
+      id,
+      tl(`How many terms are in ${im(data.expr)}?`,1),
+      1,
+      data.termCount
+    );
+  }
+
+  function expressionStatementObj(){
+    const data = makeNotationExpression(2, 6);
+    return {html: im(data.expr), type: "expression"};
+  }
+
+  function equationStatementObj(){
+    const family = rng.choice(families);
+    const v = rng.choice(family);
+    const a = randNonZero(rng, -8, 8);
+    const b = randNonZero(rng, -12, 12);
+    const c = randNonZero(rng, -24, 24);
+    return {html: im(`${linearExpr(a, b, v)}=${c}`), type: "equation"};
+  }
+
+  function formulaStatementObj(){
+    const choice = rng.int(1, 7);
+    if(choice === 1) return {html: im("y=mx+c"), type: "formula"};
+    if(choice === 2) return {
+      html: rawMathHTML(mlRow(mlMi("c"), mlMo("="), mlMn(2), mlPi(), mlMi("r")), "inline"),
+      type: "formula"
+    };
+    if(choice === 3) return {
+      html: rawMathHTML(
+        mlRow(mlMi("t"), mlMo("="), mlFrac(mlMn(1), mlMn(2)), mlParen(mlRow(mlMi("a"), mlMo("+"), mlMi("b"))), mlMi("h")),
+        "inline"
+      ),
+      type: "formula"
+    };
+    if(choice === 4) return {
+      html: rawMathHTML(mlRow(mlMi("a"), mlMo("="), mlFrac(mlMn(1), mlMn(2)), mlMi("b"), mlMi("h")), "inline"),
+      type: "formula"
+    };
+    if(choice === 5) return {html: im("v=u+at"), type: "formula"};
+    if(choice === 6) return {
+      html: rawMathHTML(
+        mlRow(mlMi("s"), mlMo("="), mlMi("u"), mlMi("t"), mlMo("+"), mlFrac(mlMn(1), mlMn(2)), mlMi("a"), mlSup(mlMi("t"), mlMn(2))),
+        "inline"
+      ),
+      type: "formula"
+    };
+    return {
+      html: rawMathHTML(
+        mlRow(
+          mlMi("s"),
+          mlMo("="),
+          mlFrac(
+            mlRow(mlSup(mlMi("v"), mlMn(2)), mlMo("-"), mlSup(mlMi("u"), mlMn(2))),
+            mlRow(mlMn(2), mlMi("a"))
+          )
+        ),
+        "inline"
+      ),
+      type: "formula"
+    };
+  }
+
+  function identityStatementObj(){
+    const family = rng.choice(families);
+    const v = rng.choice(family);
+    const a = randNonZero(rng, 2, 7);
+    const k = randNonZero(rng, -8, 8);
+    const left = `${a}(${shiftVar(v, k)})`;
+    const right = `${coeffStr(a, v)}${signedNum(a * k)}`.replace(/\+\-/g, "-");
+    return {html: im(`${left}=${right}`.replace(/\+\-/g, "-")), type: "identity"};
+  }
+
+  function inequalityStatementObj(){
+    const family = rng.choice(families);
+    const v = rng.choice(family);
+    const a = randNonZero(rng, 2, 8);
+    const b = randNonZero(rng, -12, 12);
+    const c = randNonZero(rng, -24, 24);
+    const sign = rng.choice(["<", ">", "<=", ">="]);
+    return {html: im(`${linearExpr(a, b, v)}${sign}${c}`), type: "inequality"};
+  }
+
+  function statementPart(id){
+    const picked = rng.choice([
+      expressionStatementObj(),
+      equationStatementObj(),
+      formulaStatementObj(),
+      identityStatementObj(),
+      inequalityStatementObj()
+    ]);
+    return partChoice(
+      id,
+      tl(`Choose the best description of ${picked.html}.`,1),
+      1,
+      buildIdentityOptions(rng, picked.type),
+      picked.type
+    );
+  }
+
+  const planByMarks = {
+    1: [rng.choice(["coeff", "count", "statement"])],
+    2: rng.shuffle(["coeff", "count", "statement"]).slice(0, 2),
+    3: rng.shuffle(["coeff", "count", "statement"]),
+    4: rng.shuffle(["coeff", "count", "coeff", "statement"]),
+    5: rng.shuffle(["coeff", "count", "coeff", "count", "statement"])
+  };
+  const plan = planByMarks[marksTotal] || planByMarks[5];
+
+  const parts = plan.map((kind, idx)=>{
+    const id = `a1_${marksTotal}_${idx}`;
+    if(kind === "coeff") return coeffPart(id);
+    if(kind === "count") return countPart(id);
+    return statementPart(id);
+  });
+
+  return Q("A1", marksTotal, paperMode, parts);
+}
+function genA2(marksTotal, paperMode, rng){
+  const chosen = rng.shuffle(A2_VOCAB).slice(0, marksTotal);
+  const parts = chosen.map((item, idx)=>{
+    if(rng.float() < 0.7 || marksTotal===1){
+      return partChoice(
+        `a2_${marksTotal}_${idx}`,
+        qh(
+          tl(`Which word matches this definition?`),
+          tl(`<b>${escapeHtml(item.definition)}</b>`,1)
+        ),
+        1,
+        buildVocabWordOptions(rng, item.word),
+        item.word
+      );
+    }
+    return partChoice(
+      `a2_${marksTotal}_${idx}`,
+      tl(`Choose the best definition of <b>${escapeHtml(item.word)}</b>.`,1),
+      1,
+      buildVocabDefinitionOptions(rng, item.word),
+      item.definition
+    );
+  });
+  return Q('A2',marksTotal,paperMode,parts);
+}
+
+function genA3(marksTotal, paperMode, rng){
+  const isCalc = paperMode === "calc";
+
+  function nzInt(min, max){ return randNonZero(rng, min, max); }
+  function posInt(min, max){ return rng.int(min, max); }
+  function negInt(min, max){ return -rng.int(min, max); }
+
+  function dec1FromIntRange(min10, max10){
+    let v = 0;
+    while(v===0){
+      v = roundTo(rng.int(min10, max10)/10, 1);
+    }
+    return v;
+  }
+  function posDec1(min10, max10){
+    return roundTo(rng.int(min10, max10)/10, 1);
+  }
+  function negDec1(min10, max10){
+    return -roundTo(rng.int(min10, max10)/10, 1);
+  }
+
+  function makePartials(correct, candidates, marksEach){
+    const out = [];
+    const seen = new Set([String(roundTo(correct, 10))]);
+    function pushPartial(v){
+      if(!Number.isFinite(v)) return;
+      const key = String(roundTo(v, 10));
+      if(seen.has(key)) return;
+      seen.add(key);
+      out.push({value:v, marks:marksEach});
+    }
+    (candidates || []).forEach(v=> pushPartial(v));
+    [
+      -correct,
+      correct + 1,
+      correct - 1,
+      correct + 2,
+      correct - 2
+    ].forEach(v=> pushPartial(v));
+    return out.slice(0, 10);
+  }
+
+  function gradedInteger(id, textHtml, marks, correct, candidates, marksEach=1){
+    const partials = makePartials(correct, candidates, marksEach);
+    return partGradedInteger(id, textHtml, marks, correct, partials);
+  }
+  function gradedNumber(id, textHtml, marks, correct, candidates, marksEach=1){
+    const partials = makePartials(correct, candidates, marksEach);
+    return partGradedNumber(id, textHtml, marks, correct, partials);
+  }
+
+// ------------------------------------------------------------------
+// 1–3 mark questions — updated substitution structure and MathML formulae
+// ------------------------------------------------------------------
+
+function assignText(pairs){
+  return pairs.map(([name, value]) => im(`${name}=${fmt(value)}`)).join(" and ");
+}
+
+function mixedIntPair(minAbs=2, maxAbs=8){
+  const pattern = rng.choice([[1,1],[-1,-1],[1,-1],[-1,1]]);
+  return pattern.map(sign => sign * rng.int(minAbs, maxAbs));
+}
+
+function mixedDecPair(min10=8, max10=30){
+  const pattern = rng.choice([[1,1],[-1,-1],[1,-1],[-1,1]]);
+  return pattern.map(sign => sign * roundTo(rng.int(min10, max10) / 10, 1));
+}
+
+function valueTypeSpec(correct, partials){
+  const hasDecimal = !Number.isInteger(correct) || (partials || []).some(p => p && !Number.isInteger(p.value));
+  return {kind: hasDecimal ? "number" : "integer", correct, partials};
+}
+
+function buildGradedPart(id, marks, text, spec){
+  if(marks === 1){
+    return spec.kind === "integer"
+      ? partInteger(id, tl(text, 1), 1, spec.correct)
+      : partNumber(id, tl(text, 1), 1, spec.correct);
+  }
+  return spec.kind === "integer"
+    ? gradedIntegerV(id, tl(text, marks), marks, spec.correct, spec.partials)
+    : gradedNumberV(id, tl(text, marks), marks, spec.correct, spec.partials);
+}
+
+function formulaTriangleHtml(lhs="a", b="b", h="h"){
+  return rawMathHTML(mlRow(mlMi(lhs), mlMo("="), mlFrac(mlMn(1), mlMn(2)), mlMi(b), mlMi(h)), "block");
+}
+
+function formulaTrapeziumHtml(lhs="t", p="p", q="q", hValue=4){
+  return rawMathHTML(
+    mlRow(
+      mlMi(lhs),
+      mlMo("="),
+      mlFrac(mlMn(1), mlMn(2)),
+      mlParen(mlRow(mlMi(p), mlMo("+"), mlMi(q))),
+      mlMn(hValue)
+    ),
+    "block"
+  );
+}
+
+function formulaLineHtml(lhs="y", m="m", x="x", cValue=4){
+  return rawMathHTML(
+    mlRow(mlMi(lhs), mlMo("="), mlMi(m), mlMi(x), mlMo("+"), mlMn(cValue)),
+    "block"
+  );
+}
+
+function formulaVelocityHtml(lhs="v", u="u", aValue=3, t="t"){
+  return rawMathHTML(
+    mlRow(mlMi(lhs), mlMo("="), mlMi(u), mlMo("+"), mlMn(aValue), mlMi(t)),
+    "block"
+  );
+}
+
+function formulaSUVATHtml(lhs="s", u="u", t="t", aValue=2){
+  return rawMathHTML(
+    mlRow(
+      mlMi(lhs),
+      mlMo("="),
+      mlMi(u),
+      mlMi(t),
+      mlMo("+"),
+      mlFrac(mlMn(1), mlMn(2)),
+      mlMn(aValue),
+      mlSup(mlMi(t), mlMn(2))
+    ),
+    "block"
+  );
+}
+
+function formulaVsuvatHtml(lhs="s", v="v", u="u", aValue=3){
+  return rawMathHTML(
+    mlRow(
+      mlMi(lhs),
+      mlMo("="),
+      mlFrac(
+        mlRow(mlSup(mlMi(v), mlMn(2)), mlMo("-"), mlSup(mlMi(u), mlMn(2))),
+        mlMn(2 * aValue)
+      )
+    ),
+    "block"
+  );
+}
+
+function formulaSimpleDivisionHtml(lhs="w", x="x", den=2, add=3){
+  return rawMathHTML(
+    mlRow(
+      mlMi(lhs),
+      mlMo("="),
+      mlFrac(mlMi(x), mlMn(den)),
+      add >= 0 ? mlMo("+") : mlMo("-"),
+      mlMn(Math.abs(add))
+    ),
+    "block"
+  );
+}
+
+function formulaShiftedDivisionHtml(lhs="w", x="x", shift=3, den=2){
+  return rawMathHTML(
+    mlRow(
+      mlMi(lhs),
+      mlMo("="),
+      mlFrac(
+        mlRow(
+          mlMi(x),
+          shift >= 0 ? mlMo("+") : mlMo("-"),
+          mlMn(Math.abs(shift))
+        ),
+        mlMn(den)
+      )
+    ),
+    "block"
+  );
+}
+
+function formulaSquarePlusTermHtml(lhs="r", n="n", coeff=4, t="t"){
+  return rawMathHTML(
+    mlRow(
+      mlMi(lhs),
+      mlMo("="),
+      mlSup(mlMi(n), mlMn(2)),
+      mlMo("+"),
+      mlMn(coeff),
+      mlMi(t)
+    ),
+    "block"
+  );
+}
+
+function formulaQuotientSumHtml(lhs="q", m="m", n="n", den=2){
+  return rawMathHTML(
+    mlRow(
+      mlMi(lhs),
+      mlMo("="),
+      mlFrac(
+        mlRow(mlMi(m), mlMo("+"), mlMi(n)),
+        mlMn(den)
+      )
+    ),
+    "block"
+  );
+}
+
+function formulaQuotientOffsetHtml(lhs="p", a="a", b="b", c=3){
+  return rawMathHTML(
+    mlRow(
+      mlMi(lhs),
+      mlMo("="),
+      mlFrac(mlMi(a), mlMi(b)),
+      c >= 0 ? mlMo("+") : mlMo("-"),
+      mlMn(Math.abs(c))
+    ),
+    "block"
+  );
+}
+
+function formulaProductFractionHtml(lhs="z", m="m", n="n", den=2){
+  return rawMathHTML(
+    mlRow(
+      mlMi(lhs),
+      mlMo("="),
+      mlFrac(
+        mlRow(mlMi(m), mlMi(n)),
+        mlMn(den)
+      )
+    ),
+    "block"
+  );
+}
+
+function oneMarkLinearSpec(){
+  if(!isCalc){
+    const a = rng.choice([2,3,4,5,6]);
+    const b = randNonZero(rng, -9, 9);
+    const x = randNonZero(rng, -8, 8);
+    return {
+      symbols:["m","x"],
+      formulaHtml: bm(`m=${a}x${b>=0?"+":""}${b}`.replace(/\+\-/g,"-")),
+      text: `Work out ${im("m")} when ${im(`x=${x}`)}.`,
+      kind: "integer",
+      correct: a * x + b
+    };
+  }
+  const a = roundTo(rng.choice([12,15,18,20,25,30]) / 10, 1);
+  const b = roundTo(randNonZero(rng, -60, 60) / 10, 1);
+  const x = dec1FromIntRange(-30, 30);
+  return {
+    symbols:["m","x"],
+    formulaHtml: bm(`m=${fmt(a)}x${b>=0?"+":""}${fmt(b)}`.replace(/\+\-/g,"-")),
+    text: `Work out ${im("m")} when ${im(`x=${fmt(x)}`)}.`,
+    kind: "number",
+    correct: roundTo(a * x + b, 2)
+  };
+}
+
+function oneMarkSquareSpec(){
+  if(!isCalc){
+    const n = randNonZero(rng, -7, 7);
+    const k = rng.int(2, 10);
+    return {
+      symbols:["q","n"],
+      formulaHtml: bm(`q=n^2+${k}`),
+      text: `Work out ${im("q")} when ${im(`n=${n}`)}.`,
+      kind: "integer",
+      correct: n * n + k
+    };
+  }
+  const n = dec1FromIntRange(-25, 25);
+  const k = roundTo(rng.int(15, 55) / 10, 1);
+  return {
+    symbols:["q","n"],
+    formulaHtml: bm(`q=n^2+${fmt(k)}`),
+    text: `Work out ${im("q")} when ${im(`n=${fmt(n)}`)}.`,
+    kind: "number",
+    correct: roundTo(n * n + k, 2)
+  };
+}
+
+function oneMarkBracketSpec(){
+  if(!isCalc){
+    const a = rng.choice([2,3,4,5]);
+    const b = rng.int(1, 5);
+    const c = randNonZero(rng, -8, 8);
+    const h = randNonZero(rng, -7, 7);
+    return {
+      symbols:["r","h"],
+      formulaHtml: bm(`r=${a}(h+${b})${c>=0?"+":""}${c}`.replace(/\+\-/g,"-")),
+      text: `Work out ${im("r")} when ${im(`h=${h}`)}.`,
+      kind: "integer",
+      correct: a * (h + b) + c
+    };
+  }
+  const a = roundTo(rng.choice([18,20,25,30,35]) / 10, 1);
+  const b = posDec1(5, 20);
+  const c = roundTo(randNonZero(rng, -50, 50) / 10, 1);
+  const h = dec1FromIntRange(-25, 25);
+  return {
+    symbols:["r","h"],
+    formulaHtml: bm(`r=${fmt(a)}(h+${fmt(b)})${c>=0?"+":""}${fmt(c)}`.replace(/\+\-/g,"-")),
+    text: `Work out ${im("r")} when ${im(`h=${fmt(h)}`)}.`,
+    kind: "number",
+    correct: roundTo(a * (h + b) + c, 2)
+  };
+}
+
+function oneMarkCubeSpec(){
+  if(!isCalc){
+    const a = rng.choice([1,2,3]);
+    const c = randNonZero(rng, -7, 7);
+    const k = randNonZero(rng, -4, 4);
+    return {
+      symbols:["p","k"],
+      formulaHtml: bm(`p=${a}k^3${c>=0?"+":""}${c}`.replace(/\+\-/g,"-")),
+      text: `Work out ${im("p")} when ${im(`k=${k}`)}.`,
+      kind: "integer",
+      correct: a * k * k * k + c
+    };
+  }
+  const a = roundTo(rng.choice([12,15,20]) / 10, 1);
+  const c = roundTo(randNonZero(rng, -40, 40) / 10, 1);
+  const k = dec1FromIntRange(-15, 15);
+  return {
+    symbols:["p","k"],
+    formulaHtml: bm(`p=${fmt(a)}k^3${c>=0?"+":""}${fmt(c)}`.replace(/\+\-/g,"-")),
+    text: `Work out ${im("p")} when ${im(`k=${fmt(k)}`)}.`,
+    kind: "number",
+    correct: roundTo(a * k * k * k + c, 2)
+  };
+}
+
+function twoMarkTriangleSpec(){
+  if(!isCalc){
+    let b = 0, h = 0;
+    do{
+      [b, h] = mixedIntPair(2, 10);
+    }while((b * h) % 2 !== 0);
+    const correct = b * h / 2;
+    return {
+      symbols:["a","b","h"],
+      formulaHtml: formulaTriangleHtml("a", "b", "h"),
+      text: `Work out ${im("a")} when ${assignText([["b", b], ["h", h]])}.`,
+      ...valueTypeSpec(correct, [
+        {value: b * h, marks: 1},
+        {value: (b + h) / 2, marks: 1},
+        {value: b + h, marks: 1}
+      ])
+    };
+  }
+  let b = 0, h = 0;
+  do{
+    [b, h] = mixedDecPair(8, 35);
+  }while(close(b * h, 0, 1e-9));
+  const correct = roundTo(0.5 * b * h, 2);
+  return {
+    symbols:["a","b","h"],
+    formulaHtml: formulaTriangleHtml("a", "b", "h"),
+    text: `Work out ${im("a")} when ${assignText([["b", b], ["h", h]])}.`,
+    ...valueTypeSpec(correct, [
+      {value: roundTo(b * h, 2), marks: 1},
+      {value: roundTo((b + h) / 2, 2), marks: 1},
+      {value: roundTo(b + h, 2), marks: 1}
+    ])
+  };
+}
+
+function twoMarkTrapeziumSpec(){
+  if(!isCalc){
+    const hValue = rng.choice([2,4,6,8]);
+    let p = 0, q = 0;
+    do{
+      [p, q] = mixedIntPair(2, 9);
+    }while(p + q === 0);
+    const correct = ((p + q) * hValue) / 2;
+    return {
+      symbols:["t","p","q"],
+      formulaHtml: formulaTrapeziumHtml("t", "p", "q", hValue),
+      text: `Work out ${im("t")} when ${assignText([["p", p], ["q", q]])}.`,
+      ...valueTypeSpec(correct, [
+        {value: (p + q) * hValue, marks: 1},
+        {value: (p * q * hValue) / 2, marks: 1},
+        {value: p + q + hValue, marks: 1}
+      ])
+    };
+  }
+  const hValue = roundTo(rng.choice([15,20,25,30,35]) / 10, 1);
+  let p = 0, q = 0;
+  do{
+    [p, q] = mixedDecPair(8, 30);
+  }while(close(p + q, 0, 1e-9));
+  const correct = roundTo(0.5 * (p + q) * hValue, 2);
+  return {
+    symbols:["t","p","q"],
+    formulaHtml: formulaTrapeziumHtml("t", "p", "q", hValue),
+    text: `Work out ${im("t")} when ${assignText([["p", p], ["q", q]])}.`,
+    ...valueTypeSpec(correct, [
+      {value: roundTo((p + q) * hValue, 2), marks: 1},
+      {value: roundTo(0.5 * p * q * hValue, 2), marks: 1},
+      {value: roundTo(p + q + hValue, 2), marks: 1}
+    ])
+  };
+}
+
+function twoMarkLineSpec(){
+  if(!isCalc){
+    const cValue = rng.int(2, 9);
+    const [m, x] = mixedIntPair(2, 8);
+    const correct = m * x + cValue;
+    return {
+      symbols:["y","m","x"],
+      formulaHtml: formulaLineHtml("y", "m", "x", cValue),
+      text: `Work out ${im("y")} when ${assignText([["m", m], ["x", x]])}.`,
+      ...valueTypeSpec(correct, [
+        {value: m + x + cValue, marks: 1},
+        {value: m * x - cValue, marks: 1},
+        {value: m + x, marks: 1}
+      ])
+    };
+  }
+  const cValue = roundTo(rng.choice([15,20,25,30,35,40]) / 10, 1);
+  const [m, x] = mixedDecPair(8, 28);
+  const correct = roundTo(m * x + cValue, 2);
+  return {
+    symbols:["y","m","x"],
+    formulaHtml: formulaLineHtml("y", "m", "x", cValue),
+    text: `Work out ${im("y")} when ${assignText([["m", m], ["x", x]])}.`,
+    ...valueTypeSpec(correct, [
+      {value: roundTo(m + x + cValue, 2), marks: 1},
+      {value: roundTo(m * x - cValue, 2), marks: 1},
+      {value: roundTo(m + x, 2), marks: 1}
+    ])
+  };
+}
+
+function twoMarkVelocitySpec(){
+  if(!isCalc){
+    const aValue = rng.choice([2,3,4,5]);
+    const [u, t] = mixedIntPair(2, 8);
+    const correct = u + aValue * t;
+    return {
+      symbols:["v","u","t"],
+      formulaHtml: formulaVelocityHtml("v", "u", aValue, "t"),
+      text: `Work out ${im("v")} when ${assignText([["u", u], ["t", t]])}.`,
+      ...valueTypeSpec(correct, [
+        {value: u + t, marks: 1},
+        {value: u - aValue * t, marks: 1},
+        {value: aValue + u + t, marks: 1}
+      ])
+    };
+  }
+  const aValue = roundTo(rng.choice([12,15,18,20,25,30]) / 10, 1);
+  const [u, t] = mixedDecPair(8, 30);
+  const correct = roundTo(u + aValue * t, 2);
+  return {
+    symbols:["v","u","t"],
+    formulaHtml: formulaVelocityHtml("v", "u", aValue, "t"),
+    text: `Work out ${im("v")} when ${assignText([["u", u], ["t", t]])}.`,
+    ...valueTypeSpec(correct, [
+      {value: roundTo(u + t, 2), marks: 1},
+      {value: roundTo(u - aValue * t, 2), marks: 1},
+      {value: roundTo(aValue + u + t, 2), marks: 1}
+    ])
+  };
+}
+
+function twoMarkSUVATSpec(){
+  if(!isCalc){
+    const aValue = rng.choice([2,4,6]);
+    const [u, t] = mixedIntPair(2, 6);
+    const correct = u * t + (aValue * t * t) / 2;
+    return {
+      symbols:["s","u","t"],
+      formulaHtml: formulaSUVATHtml("s", "u", "t", aValue),
+      text: `Work out ${im("s")} when ${assignText([["u", u], ["t", t]])}.`,
+      ...valueTypeSpec(correct, [
+        {value: u * t + aValue * t * t, marks: 1},
+        {value: u + t + (aValue * t * t) / 2, marks: 1},
+        {value: u * t + (aValue * t) / 2, marks: 1}
+      ])
+    };
+  }
+  const aValue = roundTo(rng.choice([12,15,18,20,24]) / 10, 1);
+  const [u, t] = mixedDecPair(8, 25);
+  const correct = roundTo(u * t + 0.5 * aValue * t * t, 2);
+  return {
+    symbols:["s","u","t"],
+    formulaHtml: formulaSUVATHtml("s", "u", "t", aValue),
+    text: `Work out ${im("s")} when ${assignText([["u", u], ["t", t]])}.`,
+    ...valueTypeSpec(correct, [
+      {value: roundTo(u * t + aValue * t * t, 2), marks: 1},
+      {value: roundTo(u + t + 0.5 * aValue * t * t, 2), marks: 1},
+      {value: roundTo(u * t + 0.5 * aValue * t, 2), marks: 1}
+    ])
+  };
+}
+
+function twoMarkVsuvatSpec(){
+  if(!isCalc){
+    let aValue = 0, u = 0, v = 0, correct = null;
+    for(let tries=0; tries<250; tries++){
+      aValue = rng.choice([1,2,3,4,5]);
+      [v, u] = mixedIntPair(2, 8);
+      const numerator = v * v - u * u;
+      if(numerator % (2 * aValue) === 0){
+        correct = numerator / (2 * aValue);
+        break;
+      }
+    }
+    if(correct === null){
+      aValue = 2; v = 6; u = 2; correct = 8;
+    }
+    return {
+      symbols:["s","v","u"],
+      formulaHtml: formulaVsuvatHtml("s", "v", "u", aValue),
+      text: `Work out ${im("s")} when ${assignText([["v", v], ["u", u]])}.`,
+      ...valueTypeSpec(correct, [
+        {value: (v - u) / (2 * aValue), marks: 1},
+        {value: (v * v + u * u) / (2 * aValue), marks: 1},
+        {value: (v * v - u * u) / aValue, marks: 1}
+      ])
+    };
+  }
+  const aValue = roundTo(rng.choice([12,15,20,25,30]) / 10, 1);
+  const [v, u] = mixedDecPair(8, 30);
+  const correct = roundTo((v * v - u * u) / (2 * aValue), 2);
+  return {
+    symbols:["s","v","u"],
+    formulaHtml: formulaVsuvatHtml("s", "v", "u", aValue),
+    text: `Work out ${im("s")} when ${assignText([["v", v], ["u", u]])}.`,
+    ...valueTypeSpec(correct, [
+      {value: roundTo((v - u) / (2 * aValue), 2), marks: 1},
+      {value: roundTo((v * v + u * u) / (2 * aValue), 2), marks: 1},
+      {value: roundTo((v * v - u * u) / aValue, 2), marks: 1}
+    ])
+  };
+}
+
+function oneMarkDivisionSpec(){
+  if(!isCalc){
+    const den = rng.choice([2,3,4,5]);
+    const quotient = randNonZero(rng, -6, 6);
+    const x = den * quotient;
+    const add = randNonZero(rng, -8, 8);
+    return {
+      symbols:["w","x"],
+      formulaHtml: formulaSimpleDivisionHtml("w", "x", den, add),
+      text: `Work out ${im("w")} when ${im(`x=${x}`)}.`,
+      kind: "integer",
+      correct: quotient + add
+    };
+  }
+  const den = rng.choice([2,4,5]);
+  let quotient = 0;
+  while(close(quotient, 0, 1e-9)) quotient = roundTo(rng.int(-25, 25) / 10, 1);
+  const x = roundTo(den * quotient, 1);
+  const add = roundTo(randNonZero(rng, -60, 60) / 10, 1);
+  return {
+    symbols:["w","x"],
+    formulaHtml: formulaSimpleDivisionHtml("w", "x", den, add),
+    text: `Work out ${im("w")} when ${im(`x=${fmt(x)}`)}.`,
+    kind: "number",
+    correct: roundTo(quotient + add, 2)
+  };
+}
+
+function oneMarkShiftedDivisionSpec(){
+  if(!isCalc){
+    const den = rng.choice([2,3,4,5]);
+    const shift = randNonZero(rng, -8, 8);
+    let quotient = 0;
+    while(quotient===0) quotient = randNonZero(rng, -6, 6);
+    let x = den * quotient - shift;
+    while(x===0){
+      quotient = randNonZero(rng, -6, 6);
+      x = den * quotient - shift;
+    }
+    return {
+      symbols:["w","x"],
+      formulaHtml: formulaShiftedDivisionHtml("w", "x", shift, den),
+      text: `Work out ${im("w")} when ${im(`x=${x}`)}.`,
+      kind: "integer",
+      correct: quotient
+    };
+  }
+  const den = rng.choice([2,4,5]);
+  const shift = roundTo(randNonZero(rng, -40, 40) / 10, 1);
+  let quotient = 0;
+  while(close(quotient, 0, 1e-9)) quotient = roundTo(rng.int(-20, 20) / 10, 1);
+  let x = roundTo(den * quotient - shift, 1);
+  while(close(x, 0, 1e-9)){
+    quotient = roundTo(rng.int(-20, 20) / 10, 1);
+    if(close(quotient, 0, 1e-9)) continue;
+    x = roundTo(den * quotient - shift, 1);
+  }
+  return {
+    symbols:["w","x"],
+    formulaHtml: formulaShiftedDivisionHtml("w", "x", shift, den),
+    text: `Work out ${im("w")} when ${im(`x=${fmt(x)}`)}.`,
+    kind: "number",
+    correct: roundTo(quotient, 2)
+  };
+}
+
+function twoMarkSquarePlusTermSpec(){
+  if(!isCalc){
+    const coeff = rng.choice([2,3,4,5]);
+    const [n, t] = mixedIntPair(2, 8);
+    const correct = n * n + coeff * t;
+    return {
+      symbols:["r","n","t"],
+      formulaHtml: formulaSquarePlusTermHtml("r", "n", coeff, "t"),
+      text: `Work out ${im("r")} when ${assignText([["n", n], ["t", t]])}.`,
+      ...valueTypeSpec(correct, [
+        {value: n + coeff * t, marks: 1},
+        {value: n * n + t, marks: 1},
+        {value: n * n - coeff * t, marks: 1}
+      ])
+    };
+  }
+  const coeff = roundTo(rng.choice([12,15,18,20,25]) / 10, 1);
+  const [n, t] = mixedDecPair(8, 25);
+  const correct = roundTo(n * n + coeff * t, 2);
+  return {
+    symbols:["r","n","t"],
+    formulaHtml: formulaSquarePlusTermHtml("r", "n", coeff, "t"),
+    text: `Work out ${im("r")} when ${assignText([["n", n], ["t", t]])}.`,
+    ...valueTypeSpec(correct, [
+      {value: roundTo(n + coeff * t, 2), marks: 1},
+      {value: roundTo(n * n + t, 2), marks: 1},
+      {value: roundTo(n * n - coeff * t, 2), marks: 1}
+    ])
+  };
+}
+
+function twoMarkQuotientSumSpec(){
+  if(!isCalc){
+    const den = rng.choice([2,3,4,5]);
+    let result = 0, m = 0, n = 0;
+    while(m===0 || n===0 || m===n){
+      result = randNonZero(rng, -6, 6);
+      n = randNonZero(rng, -10, 10);
+      m = den * result - n;
+    }
+    const correct = result;
+    return {
+      symbols:["q","m","n"],
+      formulaHtml: formulaQuotientSumHtml("q", "m", "n", den),
+      text: `Work out ${im("q")} when ${assignText([["m", m], ["n", n]])}.`,
+      ...valueTypeSpec(correct, [
+        {value: m + n, marks: 1},
+        {value: (m - n) / den, marks: 1},
+        {value: m / den + n, marks: 1}
+      ])
+    };
+  }
+  const den = rng.choice([2,4,5]);
+  let result = 0, m = 0, n = 0;
+  while(close(m, 0, 1e-9) || close(n, 0, 1e-9) || close(m, n, 1e-9)){
+    do { result = roundTo(rng.int(-20, 20) / 10, 1); } while(close(result, 0, 1e-9));
+    do { n = roundTo(rng.int(-35, 35) / 10, 1); } while(close(n, 0, 1e-9));
+    m = roundTo(den * result - n, 1);
+  }
+  const correct = roundTo(result, 2);
+  return {
+    symbols:["q","m","n"],
+    formulaHtml: formulaQuotientSumHtml("q", "m", "n", den),
+    text: `Work out ${im("q")} when ${assignText([["m", m], ["n", n]])}.`,
+    ...valueTypeSpec(correct, [
+      {value: roundTo(m + n, 2), marks: 1},
+      {value: roundTo((m - n) / den, 2), marks: 1},
+      {value: roundTo(m / den + n, 2), marks: 1}
+    ])
+  };
+}
+
+function twoMarkQuotientOffsetSpec(){
+  if(!isCalc){
+    const bVal = rng.choice([-5,-4,-3,-2,2,3,4,5]);
+    const quotient = randNonZero(rng, -6, 6);
+    const aVal = bVal * quotient;
+    const cVal = randNonZero(rng, -8, 8);
+    const correct = quotient + cVal;
+    return {
+      symbols:["p","a","b"],
+      formulaHtml: formulaQuotientOffsetHtml("p", "a", "b", cVal),
+      text: `Work out ${im("p")} when ${assignText([["a", aVal], ["b", bVal]])}.`,
+      ...valueTypeSpec(correct, [
+        {value: quotient, marks: 1},
+        {value: aVal + cVal, marks: 1},
+        {value: quotient - cVal, marks: 1}
+      ])
+    };
+  }
+  const bVal = rng.choice([-2.5,-2.0,-1.5,-1.0,-0.5,0.5,1.0,1.5,2.0,2.5]);
+  const quotient = rng.choice([-3.0,-2.4,-2.0,-1.6,-1.2,-0.8,0.8,1.2,1.6,2.0,2.4,3.0]);
+  const aVal = roundTo(bVal * quotient, 2);
+  const cVal = roundTo(randNonZero(rng, -50, 50) / 10, 1);
+  const correct = roundTo(quotient + cVal, 2);
+  return {
+    symbols:["p","a","b"],
+    formulaHtml: formulaQuotientOffsetHtml("p", "a", "b", cVal),
+    text: `Work out ${im("p")} when ${assignText([["a", aVal], ["b", bVal]])}.`,
+    ...valueTypeSpec(correct, [
+      {value: roundTo(quotient, 2), marks: 1},
+      {value: roundTo(aVal + cVal, 2), marks: 1},
+      {value: roundTo(quotient - cVal, 2), marks: 1}
+    ])
+  };
+}
+
+function twoMarkProductFractionSpec(){
+  if(!isCalc){
+    const den = rng.choice([2,3,4,5]);
+    let m = 0, n = 0;
+    while(m===0 || n===0 || ((m * n) % den !== 0)){
+      [m, n] = mixedIntPair(2, 8);
+    }
+    const correct = (m * n) / den;
+    return {
+      symbols:["z","m","n"],
+      formulaHtml: formulaProductFractionHtml("z", "m", "n", den),
+      text: `Work out ${im("z")} when ${assignText([["m", m], ["n", n]])}.`,
+      ...valueTypeSpec(correct, [
+        {value: m * n, marks: 1},
+        {value: (m + n) / den, marks: 1},
+        {value: m + n, marks: 1}
+      ])
+    };
+  }
+  const den = rng.choice([2,4,5]);
+  let m = 0, n = 0;
+  while(close(m, 0, 1e-9) || close(n, 0, 1e-9)){
+    [m, n] = mixedDecPair(8, 25);
+  }
+  const correct = roundTo((m * n) / den, 2);
+  return {
+    symbols:["z","m","n"],
+    formulaHtml: formulaProductFractionHtml("z", "m", "n", den),
+    text: `Work out ${im("z")} when ${assignText([["m", m], ["n", n]])}.`,
+    ...valueTypeSpec(correct, [
+      {value: roundTo(m * n, 2), marks: 1},
+      {value: roundTo((m + n) / den, 2), marks: 1},
+      {value: roundTo(m + n, 2), marks: 1}
+    ])
+  };
+}
+
+const oneMarkBuilders = [
+  oneMarkLinearSpec,
+  oneMarkSquareSpec,
+  oneMarkBracketSpec,
+  oneMarkCubeSpec
+];
+
+const twoMarkBuilders = [
+  twoMarkTriangleSpec,
+  twoMarkTrapeziumSpec,
+  twoMarkLineSpec,
+  twoMarkVelocitySpec,
+  twoMarkSUVATSpec,
+  twoMarkVsuvatSpec
+];
+
+
+const oneMarkBuildersExpanded = [
+  ...oneMarkBuilders,
+  oneMarkDivisionSpec,
+  oneMarkShiftedDivisionSpec
+];
+
+const twoMarkBuildersExpanded = [
+  ...twoMarkBuilders,
+  twoMarkSquarePlusTermSpec,
+  twoMarkQuotientSumSpec,
+  twoMarkQuotientOffsetSpec,
+  twoMarkProductFractionSpec
+];
+
+// ------------------------------------------------------------------
+// 1-mark questions
+// ------------------------------------------------------------------
+if(marksTotal === 1){
+  const spec = rng.choice(oneMarkBuildersExpanded)();
+  return Q("A3", 1, paperMode, [
+    buildGradedPart("a3_1", 1, spec.text, spec)
+  ], {
+    stemHtml: qh(
+      tl(`Use the formula below.`),
+      spec.formulaHtml
+    )
+  });
+}
+
+// ------------------------------------------------------------------
+// 2-mark questions — exactly two substitutions
+// ------------------------------------------------------------------
+if(marksTotal === 2){
+  const spec = rng.choice(twoMarkBuildersExpanded)();
+  return Q("A3", 2, paperMode, [
+    buildGradedPart("a3_2", 2, spec.text, spec)
+  ], {
+    stemHtml: qh(
+      tl(`Use the formula below.`),
+      spec.formulaHtml
+    )
+  });
+}
+
+function uniqPartials(correct, partialSpec){
+  const out = [];
+  const seen = new Set([String(roundTo(correct, 10))]);
+  function pushPartial(value, marks){
+    if(!Number.isFinite(value)) return;
+    const key = String(roundTo(value, 10));
+    if(seen.has(key)) return;
+    seen.add(key);
+    out.push({value, marks:Math.max(0, Math.floor(marks || 0))});
+  }
+  (partialSpec || []).forEach(p=>{
+    if(!p) return;
+    pushPartial(p.value, p.marks);
+  });
+  [
+    {value:-correct, marks:1},
+    {value:correct + 1, marks:1},
+    {value:correct - 1, marks:1},
+    {value:correct + 2, marks:1},
+    {value:correct - 2, marks:1}
+  ].forEach(p=> pushPartial(p.value, p.marks));
+  return out.slice(0, 14);
+}
+function gradedIntegerV(id, textHtml, marks, correct, partialSpec){
+  return partGradedInteger(id, textHtml, marks, correct, uniqPartials(correct, partialSpec));
+}
+function gradedNumberV(id, textHtml, marks, correct, partialSpec){
+  return partGradedNumber(id, textHtml, marks, correct, uniqPartials(correct, partialSpec));
+}
+function distinctSignedIntValues(count, minAbs, maxAbs){
+  const out = [];
+  while(out.length < count){
+    const v = rng.choice([1,-1]) * rng.int(minAbs, maxAbs);
+    if(!out.includes(v)) out.push(v);
+  }
+  return out;
+}
+function distinctPositiveIntValues(count, min, max){
+  const out = [];
+  while(out.length < count){
+    const v = rng.int(min, max);
+    if(!out.includes(v)) out.push(v);
+  }
+  return out;
+}
+function distinctSignedDecValues(count, min10, max10){
+  const out = [];
+  while(out.length < count){
+    const v = rng.choice([1,-1]) * roundTo(rng.int(min10, max10) / 10, 1);
+    if(v !== 0 && !out.some(x => close(x, v, 1e-9))) out.push(v);
+  }
+  return out;
+}
+function distinctPositiveDecValues(count, min10, max10){
+  const out = [];
+  while(out.length < count){
+    const v = roundTo(rng.int(min10, max10) / 10, 1);
+    if(v !== 0 && !out.some(x => close(x, v, 1e-9))) out.push(v);
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------
+// 3-mark questions — part (a) one substitution, part (b) two substitutions
+// ------------------------------------------------------------------
+if(marksTotal === 3){
+  let partASpec = null;
+  let partBSpec = null;
+  for(let tries = 0; tries < 30; tries++){
+    partASpec = rng.choice(oneMarkBuilders)();
+    partBSpec = rng.choice(twoMarkBuilders)();
+    const overlap = (partASpec.symbols || []).some(sym => (partBSpec.symbols || []).includes(sym));
+    if(!overlap) break;
+  }
+  if(!partASpec) partASpec = oneMarkBuilders[0]();
+  if(!partBSpec) partBSpec = twoMarkBuilders[0]();
+
+  return Q("A3", 3, paperMode, [
+    buildGradedPart("a3_3a", 1, partASpec.text, partASpec),
+    buildGradedPart("a3_3b", 2, partBSpec.text, partBSpec)
+  ], {
+    stemHtml: qh(
+      tl(`Use the formulae below.`),
+      partASpec.formulaHtml,
+      partBSpec.formulaHtml
+    )
+  });
+}
+
+  // ------------------------------------------------------------------
+  // 4-MARK QUESTIONS (DEPENDENCY / CHAINED) — [1], [1], [2]
+  // ------------------------------------------------------------------
+  if(marksTotal === 4){
+    const pick = rng.int(1,5);
+
+    function fourMarkIntTriplet(){
+      let aVal = 0, bVal = 0, cVal = 0;
+      do{
+        if(rng.float() < 0.5){
+          aVal = rng.int(2,8);
+          bVal = -rng.int(2,8);
+        }else{
+          aVal = -rng.int(2,8);
+          bVal = rng.int(2,8);
+        }
+        cVal = -rng.int(2,9);
+      }while(aVal === bVal || aVal === cVal || bVal === cVal);
+      return [aVal, bVal, cVal];
+    }
+
+    function fourMarkDecTriplet(){
+      let aVal = 0, bVal = 0, cVal = 0;
+      do{
+        if(rng.float() < 0.5){
+          aVal = posDec1(8, 30);
+          bVal = negDec1(8, 30);
+        }else{
+          aVal = negDec1(8, 30);
+          bVal = posDec1(8, 30);
+        }
+        cVal = negDec1(8, 35);
+      }while(close(aVal, bVal, 1e-9) || close(aVal, cVal, 1e-9) || close(bVal, cVal, 1e-9));
+      return [aVal, bVal, cVal];
+    }
+
+    // 1) Delivery company: D independent, P independent, T depends on P
+    if(pick === 1){
+      if(!isCalc){
+        const a1 = rng.choice([3,4,5,6]);
+        const b1 = rng.int(4,12);
+        const a2 = rng.choice([2,3,4,5]);
+        const b2 = randNonZero(rng, -8, 8);
+        const k = rng.int(3,10);
+        const [mVal, nVal, nValC] = fourMarkIntTriplet();
+
+        const D = a1*mVal + b1;
+        const P = a2*nVal + b2;
+        const PC = a2*nValC + b2;
+        const T = PC + k;
+
+        const partialT = [
+          {value:PC, marks:1},
+          {value:a2*nValC + k, marks:1},
+          {value:PC - k, marks:1}
+        ];
+
+        return Q("A3",4,paperMode,[
+          partInteger("a3_4_1a", tl(`Work out ${im("D")} when ${im(`m=${mVal}`)}.`,1), 1, D),
+          partInteger("a3_4_1b", tl(`Work out ${im("P")} when ${im(`n=${nVal}`)}.`,1), 1, P),
+          gradedIntegerV("a3_4_1c", tl(`Work out ${im("T")} when ${im(`n=${nValC}`)}.`,2), 2, T, partialT)
+        ], {stemHtml: qh(
+          tl(`A delivery company uses the formulae below:`),
+          bm(`D=${a1}m+${b1}`.replace(/\+\-/g,"-")),
+          bm(`P=${a2}n+${b2}`.replace(/\+\-/g,"-")),
+          bm(`T=P+${k}`.replace(/\+\-/g,"-"))
+        )});
+      }
+
+      const a1 = roundTo(rng.choice([18,22,25,28,30])/10, 1);
+      const b1 = roundTo(rng.int(40, 120)/10, 1);
+      const a2 = roundTo(rng.choice([12,15,18,20,25])/10, 1);
+      const b2 = roundTo(randNonZero(rng, -60, 60)/10, 1);
+      const k = roundTo(rng.int(10, 50)/10, 1);
+      const [mVal, nVal, nValC] = fourMarkDecTriplet();
+
+      const D = roundTo(a1*mVal + b1, 2);
+      const P = roundTo(a2*nVal + b2, 2);
+      const PC = roundTo(a2*nValC + b2, 2);
+      const T = roundTo(PC + k, 2);
+
+      const partialT = [
+        {value:PC, marks:1},
+        {value:roundTo(a2*nValC + k, 2), marks:1},
+        {value:roundTo(PC - k, 2), marks:1}
+      ];
+
+      return Q("A3",4,paperMode,[
+        partNumber("a3_4_1ac", tl(`Work out ${im("D")} when ${im(`m=${fmt(mVal)}`)}.`,1), 1, D),
+        partNumber("a3_4_1bc", tl(`Work out ${im("P")} when ${im(`n=${fmt(nVal)}`)}.`,1), 1, P),
+        gradedNumberV("a3_4_1cc", tl(`Work out ${im("T")} when ${im(`n=${fmt(nValC)}`)}.`,2), 2, T, partialT)
+      ], {stemHtml: qh(
+        tl(`A delivery company uses the formulae below:`),
+        bm(`D=${fmt(a1)}m+${fmt(b1)}`.replace(/\+\-/g,"-")),
+        bm(`P=${fmt(a2)}n+${fmt(b2)}`.replace(/\+\-/g,"-")),
+        bm(`T=P+${fmt(k)}`.replace(/\+\-/g,"-"))
+      )});
+    }
+
+    // 2) Storage company: B independent, S independent, T depends on S
+    if(pick === 2){
+      if(!isCalc){
+        const a1 = rng.choice([2,3,4,5]);
+        const b1 = randNonZero(rng, -9, 9);
+        const a2 = rng.choice([3,4,5,6]);
+        const b2 = randNonZero(rng, -9, 9);
+        const k = rng.int(2,9);
+        const [pVal, qVal, qValC] = fourMarkIntTriplet();
+
+        const B = a1*pVal + b1;
+        const S = a2*qVal + b2;
+        const SC = a2*qValC + b2;
+        const T = SC - k;
+
+        const partialT = [
+          {value:SC, marks:1},
+          {value:a2*qValC - k, marks:1},
+          {value:SC + k, marks:1}
+        ];
+
+        return Q("A3",4,paperMode,[
+          partInteger("a3_4_2a", tl(`Work out ${im("B")} when ${im(`p=${pVal}`)}.`,1), 1, B),
+          partInteger("a3_4_2b", tl(`Work out ${im("S")} when ${im(`q=${qVal}`)}.`,1), 1, S),
+          gradedIntegerV("a3_4_2c", tl(`Work out ${im("T")} when ${im(`q=${qValC}`)}.`,2), 2, T, partialT)
+        ], {stemHtml: qh(
+          tl(`A storage company uses the formulae below:`),
+          bm(`B=${a1}p+${b1}`.replace(/\+\-/g,"-")),
+          bm(`S=${a2}q+${b2}`.replace(/\+\-/g,"-")),
+          bm(`T=S-${k}`.replace(/\+\-/g,"-"))
+        )});
+      }
+
+      const a1 = roundTo(rng.choice([12,15,18,20,25])/10, 1);
+      const b1 = roundTo(randNonZero(rng, -70, 70)/10, 1);
+      const a2 = roundTo(rng.choice([18,20,22,25,28])/10, 1);
+      const b2 = roundTo(randNonZero(rng, -70, 70)/10, 1);
+      const k = roundTo(rng.int(10, 45)/10, 1);
+      const [pVal, qVal, qValC] = fourMarkDecTriplet();
+
+      const B = roundTo(a1*pVal + b1, 2);
+      const S = roundTo(a2*qVal + b2, 2);
+      const SC = roundTo(a2*qValC + b2, 2);
+      const T = roundTo(SC - k, 2);
+
+      const partialT = [
+        {value:SC, marks:1},
+        {value:roundTo(a2*qValC - k, 2), marks:1},
+        {value:roundTo(SC + k, 2), marks:1}
+      ];
+
+      return Q("A3",4,paperMode,[
+        partNumber("a3_4_2ac", tl(`Work out ${im("B")} when ${im(`p=${fmt(pVal)}`)}.`,1), 1, B),
+        partNumber("a3_4_2bc", tl(`Work out ${im("S")} when ${im(`q=${fmt(qVal)}`)}.`,1), 1, S),
+        gradedNumberV("a3_4_2cc", tl(`Work out ${im("T")} when ${im(`q=${fmt(qValC)}`)}.`,2), 2, T, partialT)
+      ], {stemHtml: qh(
+        tl(`A storage company uses the formulae below:`),
+        bm(`B=${fmt(a1)}p+${fmt(b1)}`.replace(/\+\-/g,"-")),
+        bm(`S=${fmt(a2)}q+${fmt(b2)}`.replace(/\+\-/g,"-")),
+        bm(`T=S-${fmt(k)}`.replace(/\+\-/g,"-"))
+      )});
+    }
+
+    // 3) Workshop: D independent, C independent, F depends on C
+    if(pick === 3){
+      if(!isCalc){
+        const a1 = rng.choice([3,4,5,6]);
+        const b1 = rng.int(5,14);
+        const a2 = rng.choice([2,3,4,5]);
+        const b2 = randNonZero(rng, -7, 7);
+        const [hVal, yVal, yValC] = fourMarkIntTriplet();
+
+        const D = a1*hVal + b1;
+        const C = a2*yVal + b2;
+        const CC = a2*yValC + b2;
+        const F = CC*CC;
+
+        const partialF = [
+          {value:CC, marks:1},
+          {value:2*CC, marks:1},
+          {value:Math.abs(CC), marks:1}
+        ];
+
+        return Q("A3",4,paperMode,[
+          partInteger("a3_4_3a", tl(`Work out ${im("D")} when ${im(`h=${hVal}`)}.`,1), 1, D),
+          partInteger("a3_4_3b", tl(`Work out ${im("C")} when ${im(`y=${yVal}`)}.`,1), 1, C),
+          gradedIntegerV("a3_4_3c", tl(`Work out ${im("F")} when ${im(`y=${yValC}`)}.`,2), 2, F, partialF)
+        ], {stemHtml: qh(
+          tl(`A workshop uses the formulae below:`),
+          bm(`D=${a1}h+${b1}`.replace(/\+\-/g,"-")),
+          bm(`C=${a2}y+${b2}`.replace(/\+\-/g,"-")),
+          bm(`F=C^2`)
+        )});
+      }
+
+      const a1 = roundTo(rng.choice([18,20,22,25,28])/10, 1);
+      const b1 = roundTo(rng.int(50, 120)/10, 1);
+      const a2 = roundTo(rng.choice([12,15,18,20,25])/10, 1);
+      const b2 = roundTo(randNonZero(rng, -50, 50)/10, 1);
+      const [hVal, yVal, yValC] = fourMarkDecTriplet();
+
+      const D = roundTo(a1*hVal + b1, 2);
+      const C = roundTo(a2*yVal + b2, 2);
+      const CC = roundTo(a2*yValC + b2, 2);
+      const F = roundTo(CC*CC, 2);
+
+      const partialF = [
+        {value:CC, marks:1},
+        {value:roundTo(2*CC, 2), marks:1},
+        {value:roundTo(Math.abs(CC), 2), marks:1}
+      ];
+
+      return Q("A3",4,paperMode,[
+        partNumber("a3_4_3ac", tl(`Work out ${im("D")} when ${im(`h=${fmt(hVal)}`)}.`,1), 1, D),
+        partNumber("a3_4_3bc", tl(`Work out ${im("C")} when ${im(`y=${fmt(yVal)}`)}.`,1), 1, C),
+        gradedNumberV("a3_4_3cc", tl(`Work out ${im("F")} when ${im(`y=${fmt(yValC)}`)}.`,2), 2, F, partialF)
+      ], {stemHtml: qh(
+        tl(`A workshop uses the formulae below:`),
+        bm(`D=${fmt(a1)}h+${fmt(b1)}`.replace(/\+\-/g,"-")),
+        bm(`C=${fmt(a2)}y+${fmt(b2)}`.replace(/\+\-/g,"-")),
+        bm(`F=C^2`)
+      )});
+    }
+
+    // 4) Game: A independent, B independent, T depends on B
+    if(pick === 4){
+      if(!isCalc){
+        const a1 = rng.choice([2,3,4,5]);
+        const b1 = rng.int(1,9);
+        const a2 = rng.choice([2,3,4,5]);
+        const b2 = randNonZero(rng, -8, 8);
+        const [pVal, qVal, qValC] = fourMarkIntTriplet();
+
+        const A = a1*pVal + b1;
+        const B = a2*qVal + b2;
+        const BC = a2*qValC + b2;
+        const T = BC*BC;
+
+        const partialT = [
+          {value:BC, marks:1},
+          {value:2*BC, marks:1},
+          {value:Math.abs(BC), marks:1}
+        ];
+
+        return Q("A3",4,paperMode,[
+          partInteger("a3_4_4a", tl(`Work out ${im("A")} when ${im(`p=${pVal}`)}.`,1), 1, A),
+          partInteger("a3_4_4b", tl(`Work out ${im("B")} when ${im(`q=${qVal}`)}.`,1), 1, B),
+          gradedIntegerV("a3_4_4c", tl(`Work out ${im("T")} when ${im(`q=${qValC}`)}.`,2), 2, T, partialT)
+        ], {stemHtml: qh(
+          tl(`A game uses the formulae below:`),
+          bm(`A=${a1}p+${b1}`.replace(/\+\-/g,"-")),
+          bm(`B=${a2}q+${b2}`.replace(/\+\-/g,"-")),
+          bm(`T=B^2`)
+        )});
+      }
+
+      const a1 = roundTo(rng.choice([12,15,18,20,25,30])/10, 1);
+      const b1 = roundTo(rng.int(10, 70)/10, 1);
+      const a2 = roundTo(rng.choice([12,15,18,20,25,30])/10, 1);
+      const b2 = roundTo(randNonZero(rng, -70, 70)/10, 1);
+      const [pVal, qVal, qValC] = fourMarkDecTriplet();
+
+      const A = roundTo(a1*pVal + b1, 2);
+      const B = roundTo(a2*qVal + b2, 2);
+      const BC = roundTo(a2*qValC + b2, 2);
+      const T = roundTo(BC*BC, 2);
+
+      const partialT = [
+        {value:BC, marks:1},
+        {value:roundTo(2*BC, 2), marks:1},
+        {value:roundTo(Math.abs(BC), 2), marks:1}
+      ];
+
+      return Q("A3",4,paperMode,[
+        partNumber("a3_4_4ac", tl(`Work out ${im("A")} when ${im(`p=${fmt(pVal)}`)}.`,1), 1, A),
+        partNumber("a3_4_4bc", tl(`Work out ${im("B")} when ${im(`q=${fmt(qVal)}`)}.`,1), 1, B),
+        gradedNumberV("a3_4_4cc", tl(`Work out ${im("T")} when ${im(`q=${fmt(qValC)}`)}.`,2), 2, T, partialT)
+      ], {stemHtml: qh(
+        tl(`A game uses the formulae below:`),
+        bm(`A=${fmt(a1)}p+${fmt(b1)}`.replace(/\+\-/g,"-")),
+        bm(`B=${fmt(a2)}q+${fmt(b2)}`.replace(/\+\-/g,"-")),
+        bm(`T=B^2`)
+      )});
+    }
+
+    // 5) Trip organiser: C independent, P independent, F depends on P
+    if(!isCalc){
+      const a1 = rng.choice([3,4,5,6,7]);
+      const b1 = rng.int(8,18);
+      const a2 = rng.choice([2,3,4,5]);
+      const b2 = randNonZero(rng, -8, 8);
+      const k = rng.int(4,12);
+      const [nVal, rVal, rValC] = fourMarkIntTriplet();
+
+      const C = a1*nVal + b1;
+      const P = a2*rVal + b2;
+      const PC = a2*rValC + b2;
+      const F = PC + k;
+
+      const partialF = [
+        {value:PC, marks:1},
+        {value:a2*rValC + k, marks:1},
+        {value:PC - k, marks:1}
+      ];
+
+      return Q("A3",4,paperMode,[
+        partInteger("a3_4_5a", tl(`Work out ${im("C")} when ${im(`n=${nVal}`)}.`,1), 1, C),
+        partInteger("a3_4_5b", tl(`Work out ${im("P")} when ${im(`r=${rVal}`)}.`,1), 1, P),
+        gradedIntegerV("a3_4_5c", tl(`Work out ${im("F")} when ${im(`r=${rValC}`)}.`,2), 2, F, partialF)
+      ], {stemHtml: qh(
+        tl(`A trip organiser uses the formulae below:`),
+        bm(`C=${a1}n+${b1}`.replace(/\+\-/g,"-")),
+        bm(`P=${a2}r+${b2}`.replace(/\+\-/g,"-")),
+        bm(`F=P+${k}`.replace(/\+\-/g,"-"))
+      )});
+    }
+
+    const a1 = roundTo(rng.choice([22,25,28,30,35,38])/10, 1);
+    const b1 = roundTo(rng.int(40, 120)/10, 1);
+    const a2 = roundTo(rng.choice([12,15,18,20,25])/10, 1);
+    const b2 = roundTo(randNonZero(rng, -60, 60)/10, 1);
+    const k = roundTo(rng.int(10, 50)/10, 1);
+    const [nVal, rVal, rValC] = fourMarkDecTriplet();
+
+    const C = roundTo(a1*nVal + b1, 2);
+    const P = roundTo(a2*rVal + b2, 2);
+    const PC = roundTo(a2*rValC + b2, 2);
+    const F = roundTo(PC + k, 2);
+
+    const partialF = [
+      {value:PC, marks:1},
+      {value:roundTo(a2*rValC + k, 2), marks:1},
+      {value:roundTo(PC - k, 2), marks:1}
+    ];
+
+    return Q("A3",4,paperMode,[
+      partNumber("a3_4_5ac", tl(`Work out ${im("C")} when ${im(`n=${fmt(nVal)}`)}.`,1), 1, C),
+      partNumber("a3_4_5bc", tl(`Work out ${im("P")} when ${im(`r=${fmt(rVal)}`)}.`,1), 1, P),
+      gradedNumberV("a3_4_5cc", tl(`Work out ${im("F")} when ${im(`r=${fmt(rValC)}`)}.`,2), 2, F, partialF)
+    ], {stemHtml: qh(
+      tl(`A trip organiser uses the formulae below:`),
+      bm(`C=${fmt(a1)}n+${fmt(b1)}`.replace(/\+\-/g,"-")),
+      bm(`P=${fmt(a2)}r+${fmt(b2)}`.replace(/\+\-/g,"-")),
+      bm(`F=P+${fmt(k)}`.replace(/\+\-/g,"-"))
+    )});
+  }
+
+
+  // ------------------------------------------------------------------
+  // 5-MARK QUESTIONS (DEPENDENCY / CHAINED) — [1], [2], [2]
+  // ------------------------------------------------------------------
+  if(marksTotal === 5){
+    const pick = rng.int(1,5);
+
+    // 1) Delivery Company: D -> P depends on D -> T
+    if(pick === 1){
+      if(!isCalc){
+        const a = rng.choice([3,4,5,6]);
+        const b = rng.int(6,14);
+        const c = rng.int(1,6);
+        let mA, mB, DA, DB, PA, PB, TB;
+        do {
+          [mA, mB] = distinctSignedIntValues(2, 2, 8);
+          DA = a*mA + b;
+          DB = a*mB + b;
+          PA = DA*DA - c;
+          PB = DB*DB - c;
+          TB = DB + PB;
+        } while(Math.abs(DA) <= 1 || Math.abs(DB) <= 1);
+
+        const partialPA = [
+          {value:DA, marks:1},          // stopped after finding D
+          {value:DA*DA, marks:1},       // forgot to subtract c
+          {value:DA - c, marks:1},      // forgot to square
+          {value:2*DA - c, marks:1}     // treated D^2 as 2D
+        ];
+        const partialTB = [
+          {value:PB, marks:2},          // found P but forgot +D
+          {value:DB + (DB*DB), marks:2},// forgot to subtract c
+          {value:DB*DB - c, marks:2},   // gave P instead of T
+          {value:DB, marks:1},          // stopped at D
+          {value:DB*DB, marks:1}        // only squared D
+        ];
+
+        return Q("A3",5,paperMode,[
+          gradedIntegerV("a3_5_1a", tl(`Work out ${im("P")} when ${im(`m=${mA}`)}.`,2), 2, PA, partialPA),
+          gradedIntegerV("a3_5_1b", tl(`Work out ${im("T")} when ${im(`m=${mB}`)}.`,3), 3, TB, partialTB)
+        ], {stemHtml: qh(
+          tl(`A delivery company uses the formulae below:`),
+          bm(`D=${a}m+${b}`.replace(/\+\-/g,"-")),
+          bm(`P=D^2-${c}`.replace(/\+\-/g,"-")),
+          bm(`T=D+P`)
+        )});
+      }
+
+      const a = roundTo(rng.choice([28,30,32,36,40,45])/10, 1);
+      const b = roundTo(rng.int(60, 140)/10, 1);
+      const c = roundTo(rng.int(10, 40)/10, 1);
+      let mA, mB, DA, DB, PA, PB, TB;
+      do {
+        [mA, mB] = distinctSignedDecValues(2, 8, 30);
+        DA = roundTo(a*mA + b, 2);
+        DB = roundTo(a*mB + b, 2);
+        PA = roundTo(DA*DA - c, 2);
+        PB = roundTo(DB*DB - c, 2);
+        TB = roundTo(DB + PB, 2);
+      } while(Math.abs(DA) <= 1 || Math.abs(DB) <= 1);
+
+      const partialPA = [
+        {value:DA, marks:1},
+        {value:roundTo(DA*DA,2), marks:1},
+        {value:roundTo(DA - c,2), marks:1},
+        {value:roundTo(2*DA - c,2), marks:1}
+      ];
+      const partialTB = [
+        {value:PB, marks:2},
+        {value:roundTo(DB + (DB*DB),2), marks:2},
+        {value:PB, marks:2},
+        {value:DB, marks:1},
+        {value:roundTo(DB*DB,2), marks:1}
+      ];
+
+      return Q("A3",5,paperMode,[
+        gradedNumberV("a3_5_1ac", tl(`Work out ${im("P")} when ${im(`m=${fmt(mA)}`)}.`,2), 2, PA, partialPA),
+        gradedNumberV("a3_5_1bc", tl(`Work out ${im("T")} when ${im(`m=${fmt(mB)}`)}.`,3), 3, TB, partialTB)
+      ], {stemHtml: qh(
+        tl(`A delivery company uses the formulae below:`),
+        bm(`D=${fmt(a)}m+${fmt(b)}`.replace(/\+\-/g,"-")),
+        bm(`P=D^2-${fmt(c)}`.replace(/\+\-/g,"-")),
+        bm(`T=D+P`)
+      )});
+    }
+
+    // 2) Phone Plan: M -> E depends on M -> T
+    if(pick === 2){
+      if(!isCalc){
+        const a = rng.choice([2,3,4,5]);
+        const b = rng.int(6,12);
+        const k = rng.choice([2,3,4]);
+        const c = rng.int(1,9);
+        let gA, gB, MA, MB, EA, EB, TB;
+        do {
+          [gA, gB] = distinctSignedIntValues(2, 2, 10);
+          MA = a*gA + b;
+          MB = a*gB + b;
+          EA = k*MA - c;
+          EB = k*MB - c;
+          TB = MB + EB;
+        } while(MA === 0 || MB === 0);
+
+        const partialEA = [
+          {value:MA, marks:1},        // found M but not E
+          {value:k*MA, marks:1},     // forgot to subtract c
+          {value:MA - c, marks:1},   // forgot to multiply by k
+          {value:k + MA, marks:1}
+        ];
+        const partialTB = [
+          {value:EB, marks:2},        // found E but forgot +M
+          {value:MB + k*MB, marks:2}, // forgot to subtract c
+          {value:MB, marks:1},
+          {value:k*MB - c, marks:2},  // gave E instead of T
+          {value:k*MB, marks:1}
+        ];
+
+        return Q("A3",5,paperMode,[
+          gradedIntegerV("a3_5_2a", tl(`Work out ${im("E")} when ${im(`g=${gA}`)}.`,2), 2, EA, partialEA),
+          gradedIntegerV("a3_5_2b", tl(`Work out ${im("T")} when ${im(`g=${gB}`)}.`,3), 3, TB, partialTB)
+        ], {stemHtml: qh(
+          tl(`A phone plan uses the formulae below:`),
+          bm(`M=${a}g+${b}`.replace(/\+\-/g,"-")),
+          bm(`E=${k}M-${c}`.replace(/\+\-/g,"-")),
+          bm(`T=M+E`)
+        )});
+      }
+
+      const a = roundTo(rng.choice([18,20,22,25,28,30])/10, 1);
+      const b = roundTo(rng.int(50, 120)/10, 1);
+      const k = roundTo(rng.choice([15,18,20,22,25])/10, 1);
+      const c = roundTo(rng.int(10, 60)/10, 1);
+      let gA, gB, MA, MB, EA, EB, TB;
+      do {
+        [gA, gB] = distinctSignedDecValues(2, 8, 30);
+        MA = roundTo(a*gA + b, 2);
+        MB = roundTo(a*gB + b, 2);
+        EA = roundTo(k*MA - c, 2);
+        EB = roundTo(k*MB - c, 2);
+        TB = roundTo(MB + EB, 2);
+      } while(close(MA, 0, 1e-9) || close(MB, 0, 1e-9));
+
+      const partialEA = [
+        {value:MA, marks:1},
+        {value:roundTo(k*MA,2), marks:1},
+        {value:roundTo(MA - c,2), marks:1},
+        {value:roundTo(k + MA,2), marks:1}
+      ];
+      const partialTB = [
+        {value:EB, marks:2},
+        {value:roundTo(MB + k*MB,2), marks:2},
+        {value:MB, marks:1},
+        {value:EB, marks:2},
+        {value:roundTo(k*MB,2), marks:1}
+      ];
+
+      return Q("A3",5,paperMode,[
+        gradedNumberV("a3_5_2ac", tl(`Work out ${im("E")} when ${im(`g=${fmt(gA)}`)}.`,2), 2, EA, partialEA),
+        gradedNumberV("a3_5_2bc", tl(`Work out ${im("T")} when ${im(`g=${fmt(gB)}`)}.`,3), 3, TB, partialTB)
+      ], {stemHtml: qh(
+        tl(`A phone plan uses the formulae below:`),
+        bm(`M=${fmt(a)}g+${fmt(b)}`.replace(/\+\-/g,"-")),
+        bm(`E=${fmt(k)}M-${fmt(c)}`.replace(/\+\-/g,"-")),
+        bm(`T=M+E`)
+      )});
+    }
+
+    // 3) Training Tracker: A -> B depends on A^2 -> T
+    if(pick === 3){
+      if(!isCalc){
+        const a = rng.choice([2,3,4,5]);
+        const b = rng.int(0,6);
+        const c = rng.int(1,8);
+        let pA, pB, AA, AB, BA, BB, TB;
+        do {
+          [pA, pB] = distinctSignedIntValues(2, 2, 9);
+          AA = a*pA + b;
+          AB = a*pB + b;
+          BA = AA*AA + c;
+          BB = AB*AB + c;
+          TB = AB + BB;
+        } while(Math.abs(AA) <= 1 || Math.abs(AB) <= 1);
+
+        const partialBA = [
+          {value:AA, marks:1},        // stopped at A
+          {value:AA*AA, marks:1},     // forgot +c
+          {value:2*AA + c, marks:1},  // treated A^2 as 2A
+          {value:Math.abs(AA), marks:1}
+        ];
+        const partialTB = [
+          {value:BB, marks:2},             // found B but forgot +A
+          {value:AB + (AB*AB), marks:2},   // forgot +c
+          {value:AB, marks:1},             // stopped at A
+          {value:AB*AB + c, marks:2},      // gave B instead of T
+          {value:AB*AB, marks:1}
+        ];
+
+        return Q("A3",5,paperMode,[
+          gradedIntegerV("a3_5_3a", tl(`Work out ${im("B")} when ${im(`p=${pA}`)}.`,2), 2, BA, partialBA),
+          gradedIntegerV("a3_5_3b", tl(`Work out ${im("T")} when ${im(`p=${pB}`)}.`,3), 3, TB, partialTB)
+        ], {stemHtml: qh(
+          tl(`A training tracker uses the formulae below:`),
+          bm(`A=${a}p+${b}`.replace(/\+\-/g,"-")),
+          bm(`B=A^2+${c}`.replace(/\+\-/g,"-")),
+          bm(`T=A+B`)
+        )});
+      }
+
+      const a = roundTo(rng.choice([12,15,18,20,25,30])/10, 1);
+      const b = roundTo(rng.int(0, 40)/10, 1);
+      const c = roundTo(rng.int(10, 50)/10, 1);
+      let pA, pB, AA, AB, BA, BB, TB;
+      do {
+        [pA, pB] = distinctSignedDecValues(2, 8, 30);
+        AA = roundTo(a*pA + b, 2);
+        AB = roundTo(a*pB + b, 2);
+        BA = roundTo(AA*AA + c, 2);
+        BB = roundTo(AB*AB + c, 2);
+        TB = roundTo(AB + BB, 2);
+      } while(Math.abs(AA) <= 1 || Math.abs(AB) <= 1);
+
+      const partialBA = [
+        {value:AA, marks:1},
+        {value:roundTo(AA*AA,2), marks:1},
+        {value:roundTo(2*AA + c,2), marks:1},
+        {value:roundTo(Math.abs(AA),2), marks:1}
+      ];
+      const partialTB = [
+        {value:BB, marks:2},
+        {value:roundTo(AB + (AB*AB),2), marks:2},
+        {value:AB, marks:1},
+        {value:BB, marks:2},
+        {value:roundTo(AB*AB,2), marks:1}
+      ];
+
+      return Q("A3",5,paperMode,[
+        gradedNumberV("a3_5_3ac", tl(`Work out ${im("B")} when ${im(`p=${fmt(pA)}`)}.`,2), 2, BA, partialBA),
+        gradedNumberV("a3_5_3bc", tl(`Work out ${im("T")} when ${im(`p=${fmt(pB)}`)}.`,3), 3, TB, partialTB)
+      ], {stemHtml: qh(
+        tl(`A training tracker uses the formulae below:`),
+        bm(`A=${fmt(a)}p+${fmt(b)}`.replace(/\+\-/g,"-")),
+        bm(`B=A^2+${fmt(c)}`.replace(/\+\-/g,"-")),
+        bm(`T=A+B`)
+      )});
+    }
+
+    // 4) Science Lab: V depends on x -> M depends on V -> T
+    if(pick === 4){
+      if(!isCalc){
+        const a = rng.choice([2,3,4,5]);
+        const b = rng.int(2,6);
+        const c = rng.int(2,10);
+        let xA, xB, VA, VB, MA, MB, TB;
+        do {
+          [xA, xB] = distinctSignedIntValues(2, 1, 8);
+          VA = a*(xA+b);
+          VB = a*(xB+b);
+          MA = VA*VA - c;
+          MB = VB*VB - c;
+          TB = MB + VB;
+        } while(Math.abs(VA) <= 1 || Math.abs(VB) <= 1);
+
+        const partialMA = [
+          {value:VA, marks:1},         // stopped at V
+          {value:VA*VA, marks:1},      // forgot to subtract c
+          {value:VA - c, marks:1},     // forgot to square
+          {value:2*VA - c, marks:1}    // treated V^2 as 2V
+        ];
+        const partialTB = [
+          {value:MB, marks:2},              // found M but forgot +V
+          {value:VB + (VB*VB), marks:2},    // forgot to subtract c
+          {value:VB, marks:1},              // stopped at V
+          {value:VB*VB - c, marks:2},       // gave M instead of T
+          {value:VB*VB, marks:1}
+        ];
+
+        return Q("A3",5,paperMode,[
+          gradedIntegerV("a3_5_4a", tl(`Work out ${im("M")} when ${im(`x=${xA}`)}.`,2), 2, MA, partialMA),
+          gradedIntegerV("a3_5_4b", tl(`Work out ${im("T")} when ${im(`x=${xB}`)}.`,3), 3, TB, partialTB)
+        ], {stemHtml: qh(
+          tl(`A science lab uses the formulae below:`),
+          bm(`V=${a}(x+${b})`.replace(/\+\-/g,"-")),
+          bm(`M=V^2-${c}`.replace(/\+\-/g,"-")),
+          bm(`T=M+V`)
+        )});
+      }
+
+      const a = roundTo(rng.choice([22,25,28,30,35,38])/10, 1);
+      const b = posDec1(6, 25);
+      const c = roundTo(rng.int(10, 40)/10, 1);
+      let xA, xB, VA, VB, MA, MB, TB;
+      do {
+        [xA, xB] = distinctSignedDecValues(2, 6, 25);
+        VA = roundTo(a*(xA+b), 2);
+        VB = roundTo(a*(xB+b), 2);
+        MA = roundTo(VA*VA - c, 2);
+        MB = roundTo(VB*VB - c, 2);
+        TB = roundTo(MB + VB, 2);
+      } while(Math.abs(VA) <= 1 || Math.abs(VB) <= 1);
+
+      const partialMA = [
+        {value:VA, marks:1},
+        {value:roundTo(VA*VA,2), marks:1},
+        {value:roundTo(VA - c,2), marks:1},
+        {value:roundTo(2*VA - c,2), marks:1}
+      ];
+      const partialTB = [
+        {value:MB, marks:2},
+        {value:roundTo(VB + (VB*VB),2), marks:2},
+        {value:VB, marks:1},
+        {value:MB, marks:2},
+        {value:roundTo(VB*VB,2), marks:1}
+      ];
+
+      return Q("A3",5,paperMode,[
+        gradedNumberV("a3_5_4ac", tl(`Work out ${im("M")} when ${im(`x=${fmt(xA)}`)}.`,2), 2, MA, partialMA),
+        gradedNumberV("a3_5_4bc", tl(`Work out ${im("T")} when ${im(`x=${fmt(xB)}`)}.`,3), 3, TB, partialTB)
+      ], {stemHtml: qh(
+        tl(`A science lab uses the formulae below:`),
+        bm(`V=${fmt(a)}(x+${fmt(b)})`.replace(/\+\-/g,"-")),
+        bm(`M=V^2-${fmt(c)}`.replace(/\+\-/g,"-")),
+        bm(`T=M+V`)
+      )});
+    }
+
+    // 5) Event Tickets: C -> S depends on C -> F
+    // Non-calculator uses a fixed discount; calculator uses a percentage discount
+    if(!isCalc){
+      const a = rng.choice([3,4,5,6,7]);
+      const [nA, nB] = distinctPositiveIntValues(2, 2, 12);
+      const b = rng.int(8,20);
+      const disc = rng.int(2,9);
+      const CA = a*nA + b;
+      const SA = CA - disc;
+      const CB = a*nB + b;
+      const SB = CB - disc;
+      const FB = CB - SB;
+
+      const partialSA = [
+        {value:CA, marks:1},        // found C but not S
+        {value:CA + disc, marks:1}, // added instead of subtracting
+        {value:CA - 2*disc, marks:1}
+      ];
+      const partialFB = [
+        {value:SB, marks:2},        // found S but not F
+        {value:CB, marks:1},        // stopped at C
+        {value:CB - disc, marks:2}, // gave S instead of F
+        {value:CB + SB, marks:1}
+      ];
+
+      return Q("A3",5,paperMode,[
+        gradedIntegerV("a3_5_5a", tl(`Work out ${im("S")} when ${im(`n=${nA}`)}.`,2), 2, SA, partialSA),
+        gradedIntegerV("a3_5_5b", tl(`Work out ${im("F")} when ${im(`n=${nB}`)}.`,3), 3, FB, partialFB)
+      ], {stemHtml: qh(
+        tl(`An events company uses the formulae below (S is the discounted cost, F is the saving):`),
+        bm(`C=${a}n+${b}`.replace(/\+\-/g,"-")),
+        bm(`S=C-${disc}`.replace(/\+\-/g,"-")),
+        bm(`F=C-S`)
+      )});
+    }
+
+    const a = roundTo(rng.choice([30,32,36,40,45,50])/10, 1);
+    const [nA, nB] = distinctPositiveDecValues(2, 8, 35);
+    const b = roundTo(rng.int(40, 120)/10, 1);
+    const rate = rng.choice([0.1,0.15,0.2,0.25]);
+    const CA = roundTo(a*nA + b, 2);
+    const SA = roundTo(rate * CA, 2);
+    const CB = roundTo(a*nB + b, 2);
+    const SB = roundTo(rate * CB, 2);
+    const FB = roundTo(CB - SB, 2);
+
+    const partialSA = [
+      {value:CA, marks:1},
+      {value:roundTo(rate,2), marks:1},
+      {value:roundTo(CA + SA,2), marks:1}
+    ];
+    const partialFB = [
+      {value:SB, marks:2},
+      {value:CB, marks:1},
+      {value:roundTo(CB - rate,2), marks:1},
+      {value:roundTo(CB + SB,2), marks:1}
+    ];
+
+    return Q("A3",5,paperMode,[
+      gradedNumberV("a3_5_5ac", tl(`Work out ${im("S")} when ${im(`n=${fmt(nA)}`)}.`,2), 2, SA, partialSA),
+      gradedNumberV("a3_5_5bc", tl(`Work out ${im("F")} when ${im(`n=${fmt(nB)}`)}.`,3), 3, FB, partialFB)
+    ], {stemHtml: qh(
+      tl(`An events company uses the formulae below (S is the saving):`),
+      bm(`C=${fmt(a)}n+${fmt(b)}`.replace(/\+\-/g,"-")),
+      bm(`S=${fmt(rate)}C`),
+      bm(`F=C-S`)
+    )});
+  }
+
+
+  // Fallback (shouldn't hit)
+  return Q("A3", marksTotal, paperMode, [
+    partInteger("a3_f", tl("Question generator error.", marksTotal), marksTotal, 0)
+  ]);
+}
+function buildRealLifeGraph(rng){
+  const kind = rng.choice(['distance','filling']);
+  const t1 = rng.int(1,3);
+  const t2 = rng.int(1,2);
+  const t3 = rng.int(1,3);
+  const rate1 = rng.int(2,4);
+  const rate2 = rng.int(1,3);
+  const y1 = t1 * rate1;
+  const y2 = y1 + t3 * rate2;
+  if(kind==='distance'){
+    return {
+      kind,
+      graph: labelledGraphSVG({xMin:0,xMax:t1+t2+t3,yMin:0,yMax:y2+2,xStep:1,yStep:1,xLabel:'time (h)',yLabel:'distance (km)',polylines:[{points:[[0,0],[t1,y1],[t1+t2,y1],[t1+t2+t3,y2]]}]}),
+      firstTime:t1,
+      firstValue:y1,
+      totalTime:t1+t2+t3,
+      firstRate:rate1,
+      secondRate:rate2,
+      flatTime:t2,
+      finalValue:y2,
+      faster:rate1===rate2?'they are equal':(rate1>rate2?'the first section':'the last section'),
+      unitY:'km',
+      unitX:'h'
+    };
+  }
+  return {
+    kind,
+    graph: labelledGraphSVG({xMin:0,xMax:t1+t2+t3,yMin:0,yMax:y2+2,xStep:1,yStep:1,xLabel:'time (min)',yLabel:'volume (L)',polylines:[{points:[[0,0],[t1,y1],[t1+t2,y1],[t1+t2+t3,y2]]}]}),
+    firstTime:t1,
+    firstValue:y1,
+    totalTime:t1+t2+t3,
+    firstRate:rate1,
+    secondRate:rate2,
+    flatTime:t2,
+    finalValue:y2,
+    faster:rate1===rate2?'they are equal':(rate1>rate2?'the first section':'the last section'),
+    unitY:'L',
+    unitX:'min'
+  };
+}
+
+function buildConversionGraph(rng){
+  const templates = [
+    {xLabel:'hours', yLabel:'minutes', ratio:60, xMax:6, yStep:60},
+    {xLabel:'metres', yLabel:'centimetres', ratio:100, xMax:8, yStep:100},
+    {xLabel:'kg', yLabel:'g', ratio:1000, xMax:6, yStep:1000},
+    {xLabel:'cm', yLabel:'mm', ratio:10, xMax:9, yStep:10}
+  ];
+  const t = rng.choice(templates);
+  const yMax = t.xMax * t.ratio;
+  return {
+    ...t,
+    graph: labelledGraphSVG({xMin:0,xMax:t.xMax,yMin:0,yMax:yMax,xStep:1,yStep:t.yStep,xLabel:t.xLabel,yLabel:t.yLabel,polylines:[{points:[[0,0],[t.xMax,yMax]]}]})
+  };
+}
+
+function triangular(n){ return n*(n+1)/2; }
+const GENERATORS = {
+  A1: genA1,
+  A2: genA2,
+  A3: genA3
+};
+
+function buildQuestion(topicCode, marksTotal, paperMode, rng){
+  switch(topicCode){
+    /* SPLITMERGE:BUILDQUESTION-CASES-START */
+    case "A1": {
+      return genA1(marksTotal, paperMode, rng);
+    }
+    case "A2": {
+      return genA2(marksTotal, paperMode, rng);
+    }
+    case "A3": {
+      return genA3(marksTotal, paperMode, rng);
+    }
+    /* SPLITMERGE:BUILDQUESTION-CASES-END */
+    default: {
+      return Q(topicCode, marksTotal, paperMode, [partChoice("missing", `Topic generator missing. <span class="endmark">[${marksTotal}]</span>`, marksTotal, genericOptions(rng,"ok",["ok"]), "ok")]);
+    }
+  }
+}
+
+function generateNew(){
+  const topic = topicSel.value;
+  const marks = Number(marksSel.value);
+  const paperMode = calcSel.value;
+  const rng = makeRng(cryptoSeed());
+  current = buildQuestion(topic, marks, paperMode, rng);
+  renderQuestion(current);
+}
+regenBtn.addEventListener("click", generateNew);
+checkBtn.addEventListener("click", markCurrent);
+revealBtn.addEventListener("click", revealCurrent);
+topicSel.addEventListener("change", generateNew);
+marksSel.addEventListener("change", generateNew);
+calcSel.addEventListener("change", generateNew);
+
+initTopicDropdown();
+generateNew();
+</script>
+</body>
+</html>
